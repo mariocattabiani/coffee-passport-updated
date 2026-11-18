@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { AvatarCropper } from "@/components/onboarding/avatar-cropper";
 import { createClient } from "@/lib/supabase/client";
 import type { WizardData } from "@/lib/onboarding/types";
+import { USERNAME_MAX_LENGTH, usernameFormatError } from "@/lib/profile/username-rules";
 
 interface StepProfileProps {
   userId: string;
@@ -22,7 +23,6 @@ interface StepProfileProps {
 type UsernameStatus = "idle" | "checking" | "available" | "taken" | "error";
 
 const DEBOUNCE_MS = 450;
-const MIN_USERNAME_LENGTH = 3;
 
 export function StepProfile({ userId, data, update, onNext, onBack }: StepProfileProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -35,7 +35,8 @@ export function StepProfile({ userId, data, update, onNext, onBack }: StepProfil
   useEffect(() => {
     const trimmed = data.username.trim();
 
-    if (trimmed.length < MIN_USERNAME_LENGTH) {
+    // Only ask the database once the name follows the rules.
+    if (usernameFormatError(trimmed)) {
       setUsernameStatus("idle");
       return;
     }
@@ -58,6 +59,9 @@ export function StepProfile({ userId, data, update, onNext, onBack }: StepProfil
 
     return () => clearTimeout(timeout);
   }, [data.username, userId]);
+
+  const usernameHint =
+    data.username.trim().length > 0 ? usernameFormatError(data.username.trim()) : null;
 
   const canContinue =
     data.firstName.trim().length > 0 &&
@@ -134,6 +138,10 @@ export function StepProfile({ userId, data, update, onNext, onBack }: StepProfil
             value={data.username}
             onChange={(e) => update({ username: e.target.value })}
             placeholder="jamierivera"
+            maxLength={USERNAME_MAX_LENGTH}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
             className="pr-10"
           />
@@ -148,8 +156,12 @@ export function StepProfile({ userId, data, update, onNext, onBack }: StepProfil
         {usernameStatus === "error" && (
           <p className="text-xs text-error">Couldn&apos;t check that username, try again.</p>
         )}
-        {data.username.trim().length > 0 && data.username.trim().length < MIN_USERNAME_LENGTH && (
-          <p className="text-xs text-charcoal/40">Username must be at least {MIN_USERNAME_LENGTH} characters.</p>
+        {usernameHint ? (
+          <p className="text-xs text-charcoal/50">{usernameHint}</p>
+        ) : (
+          usernameStatus === "idle" && (
+            <p className="text-xs text-charcoal/40">3–20 letters, numbers, underscores or periods.</p>
+          )
         )}
       </div>
 

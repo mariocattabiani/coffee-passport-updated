@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { AvatarCropper } from "@/components/onboarding/avatar-cropper";
 import { createClient } from "@/lib/supabase/client";
 import { updateProfile } from "@/lib/profile/actions";
+import { USERNAME_MAX_LENGTH, isSameUsername, usernameFormatError } from "@/lib/profile/username-rules";
 
 interface EditProfileFormProps {
   userId: string;
@@ -28,7 +29,6 @@ interface EditProfileFormProps {
 type UsernameStatus = "idle" | "checking" | "available" | "taken" | "error";
 
 const DEBOUNCE_MS = 450;
-const MIN_USERNAME_LENGTH = 3;
 
 export function EditProfileForm({ userId, initial }: EditProfileFormProps) {
   const router = useRouter();
@@ -61,7 +61,8 @@ export function EditProfileForm({ userId, initial }: EditProfileFormProps) {
       setUsernameStatus("idle");
       return;
     }
-    if (trimmed.length < MIN_USERNAME_LENGTH) {
+    // Only ask the database once the new name follows the rules.
+    if (usernameFormatError(trimmed)) {
       setUsernameStatus("idle");
       return;
     }
@@ -85,7 +86,10 @@ export function EditProfileForm({ userId, initial }: EditProfileFormProps) {
     return () => clearTimeout(timeout);
   }, [username, userId, initial.username]);
 
-  const usernameUnchanged = username.trim().toLowerCase() === initial.username.trim().toLowerCase();
+  // An unchanged username is always fine, even one created before the
+  // username rules existed. Rules apply only to a new username.
+  const usernameUnchanged = username.trim().length > 0 && isSameUsername(username, initial.username);
+  const usernameHint = usernameUnchanged ? null : usernameFormatError(username.trim());
   const usernameValid = usernameUnchanged || usernameStatus === "available";
 
   const canSave =
@@ -212,6 +216,10 @@ export function EditProfileForm({ userId, initial }: EditProfileFormProps) {
             id="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            maxLength={USERNAME_MAX_LENGTH}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
             className="pr-10"
           />
@@ -220,6 +228,7 @@ export function EditProfileForm({ userId, initial }: EditProfileFormProps) {
             {usernameStatus === "available" && <Check className="h-4 w-4 text-sage" />}
           </div>
         </div>
+        {usernameHint && <p className="text-xs text-charcoal/50">{usernameHint}</p>}
         {usernameStatus === "taken" && <p className="text-xs text-error">Username already taken.</p>}
         {usernameStatus === "error" && (
           <p className="text-xs text-error">Couldn&apos;t check that username, try again.</p>

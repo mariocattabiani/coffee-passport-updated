@@ -4,11 +4,12 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/lib/supabase/server";
+import { isSameUsername, usernameFormatError } from "@/lib/profile/username-rules";
 
 type SupabaseServerClient = Awaited<ReturnType<typeof createClient>>;
 
 const UNIQUE_VIOLATION = "23505";
-const MIN_USERNAME_LENGTH = 3;
+const CHECK_VIOLATION = "23514";
 const MAX_NAME_LENGTH = 50;
 const MAX_LOCATION_LENGTH = 50;
 const MAX_BIO_LENGTH = 160;
@@ -38,12 +39,8 @@ function validateProfileFields(input: {
   if (!input.firstName) return "Please enter a first name.";
   if (input.firstName.length > MAX_NAME_LENGTH) return "First name is too long.";
   if (input.lastName.length > MAX_NAME_LENGTH) return "Last name is too long.";
-  // Same rule as onboarding: at least 3 characters, real-time database
-  // uniqueness check on the client, no character-set restriction that
-  // wasn't already there.
-  if (input.username.length < MIN_USERNAME_LENGTH) {
-    return `Username must be at least ${MIN_USERNAME_LENGTH} characters.`;
-  }
+  // Username format is checked in updateProfile (it depends on whether
+  // the username changed: names from before the rules are kept).
   if (!input.city) return "Please enter a city.";
   if (input.city.length > MAX_LOCATION_LENGTH) return "City is too long.";
   if (!input.state) return "Please enter a state.";
@@ -106,7 +103,23 @@ export async function updateProfile(input: UpdateProfileInput) {
   const state = input.state.trim();
   const bio = input.bio.trim();
 
-  const validationError = validateProfileFields({ firstName, lastName, username, city, state, bio });
+  // The database is the source of truth for the current avatar and
+  // username, fetched fresh right here, never trusted from the browser.
+  const { data: existingProfile } = await supabase
+    .from("profiles")
+    .select("avatar_url, username")
+    .eq("id", user.id)
+    .single<{ avatar_url: string | null; username: string | null }>();
+
+  // Username rules apply only when the username is set or changed, so
+  // usernames created before the rules keep working.
+  const usernameError =
+    username.length > 0 && isSameUsername(username, existingProfile?.username)
+      ? null
+      : usernameFormatError(username);
+
+  const validationError =
+    usernameError ?? validateProfileFields({ firstName, lastName, username, city, state, bio });
   if (validationError) {
     // The new photo (if any) already uploaded successfully, and its
     // path already passed the ownership check above, before this
@@ -116,16 +129,8 @@ export async function updateProfile(input: UpdateProfileInput) {
     return { error: validationError };
   }
 
-  // The database is the source of truth for the current avatar, fetched
-  // fresh right here, never trusted from the browser. The extracted
-  // path is also re-verified to belong to this user before it's ever
-  // considered for deletion.
-  const { data: existingProfile } = await supabase
-    .from("profiles")
-    .select("avatar_url")
-    .eq("id", user.id)
-    .single<{ avatar_url: string | null }>();
-
+  // The extracted path is re-verified to belong to this user before
+  // it's ever considered for deletion.
   const previousAvatarPath = extractOwnedAvatarPath(existingProfile?.avatar_url ?? null, user.id);
 
   const updatePayload: Record<string, unknown> = {
@@ -155,6 +160,9 @@ export async function updateProfile(input: UpdateProfileInput) {
 
     if (error.code === UNIQUE_VIOLATION) {
       return { error: "That username was just taken. Please choose another." };
+    }
+    if (error.code === CHECK_VIOLATION) {
+      return { error: "Use 3–20 letters, numbers, underscores (_) or periods (.) for your username." };
     }
     return { error: "Something went wrong saving your profile. Please try again." };
   }
