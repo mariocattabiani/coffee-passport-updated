@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
+import { LEGAL } from "@/lib/legal";
 
 export interface AuthFormState {
   error?: string;
@@ -15,9 +16,13 @@ export async function signUp(
   const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
   const name = String(formData.get("name") || "").trim();
+  const agreed = formData.get("agree") === "on";
 
   if (!email || !password) {
     return { error: "Please enter an email and password." };
+  }
+  if (!agreed) {
+    return { error: "Please agree to the Terms of Service and Privacy Policy to create an account." };
   }
   if (password.length < 6) {
     return { error: "Password must be at least 6 characters." };
@@ -28,7 +33,12 @@ export async function signUp(
     email,
     password,
     options: {
-      data: { full_name: name },
+      // Record which Terms version was accepted, and when (kept with the account).
+      data: {
+        full_name: name,
+        terms_version: LEGAL.termsVersion,
+        terms_accepted_at: new Date().toISOString(),
+      },
     },
   });
 

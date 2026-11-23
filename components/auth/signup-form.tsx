@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { AlertCircle } from "lucide-react";
@@ -50,6 +51,26 @@ export function SignupForm() {
           <PasswordInput id="password" name="password" placeholder="At least 6 characters" autoComplete="new-password" required minLength={6} />
         </div>
 
+        <label className="flex items-start gap-3 text-sm leading-6 text-charcoal/70">
+          <input
+            type="checkbox"
+            name="agree"
+            required
+            className="mt-1 h-4 w-4 shrink-0 rounded border-border accent-espresso"
+          />
+          <span>
+            I&apos;m at least 13 and I agree to the{" "}
+            <Link href="/terms" target="_blank" className="font-medium text-espresso underline">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" target="_blank" className="font-medium text-espresso underline">
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
+
         <SubmitButton />
       </form>
 
@@ -64,9 +85,6 @@ export function SignupForm() {
         Continue with Google (coming soon)
       </Button>
 
-      <p className="mt-6 text-center text-xs text-charcoal/40">
-        By creating an account you agree to Coffee Passport&apos;s Terms and Privacy Policy.
-      </p>
     </>
   );
 }
