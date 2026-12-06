@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import Link from "next/link";
 import { Users } from "lucide-react";
 
@@ -53,7 +54,7 @@ export function ResultCard({ item, distanceMiles, selected }: ResultCardProps) {
           {item.ratingAvg !== null ? (
             <StarDisplay rating={item.ratingAvg} size="h-3 w-3" showValue />
           ) : (
-            <span className="text-xs font-medium text-sage">New on Coffee Passport</span>
+            <span className="text-xs font-medium text-sage">New on {APP_NAME}</span>
           )}
         </div>
 

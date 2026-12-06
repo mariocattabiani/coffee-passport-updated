@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import Link from "next/link";
 import { Plus, Coffee } from "lucide-react";
 
@@ -27,7 +28,7 @@ export function DashboardHero({ firstName }: { firstName: string }) {
         <div>
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-sage">
             <Coffee className="h-3.5 w-3.5" />
-            Coffee Passport
+            {APP_NAME}
           </p>
           <h1 className="mt-2 font-heading text-3xl font-semibold leading-tight text-espresso sm:text-4xl">
             {greeting()}, {firstName}

@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -36,7 +37,7 @@ import { signDrinkPhotoCardPaths } from "@/lib/storage/sign-photos";
 import type { LogCardData } from "@/components/logs/log-card";
 
 export const metadata: Metadata = {
-  title: "Passport | Coffee Passport",
+  title: `Passport | ${APP_NAME}`,
 };
 
 interface FullLogRow {

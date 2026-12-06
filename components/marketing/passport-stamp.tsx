@@ -1,3 +1,4 @@
+import { APP_NAME_UPPER } from '@/lib/brand';
 import { cn } from "@/lib/utils";
 
 interface PassportStampProps {
@@ -20,7 +21,7 @@ interface PassportStampProps {
  * "subtle passport influence" rule.
  */
 export function PassportStamp({
-  label = "COFFEE PASSPORT",
+  label = APP_NAME_UPPER,
   sublabel = "SIP BY SIP",
   className,
   backing = false,

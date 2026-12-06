@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,7 +10,7 @@ import { AuthenticatedHeader } from "@/components/dashboard/authenticated-header
 import { StampsGrid } from "@/components/passport/stamps-grid";
 
 export const metadata: Metadata = {
-  title: "Stamps | Coffee Passport",
+  title: `Stamps | ${APP_NAME}`,
 };
 
 export default async function StampsPage() {

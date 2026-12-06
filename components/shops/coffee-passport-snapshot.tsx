@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 interface CoffeePassportSnapshotProps {
   drinksLogged: number;
   uniqueVisitors: number;
@@ -29,7 +30,7 @@ export function CoffeePassportSnapshot({ drinksLogged, uniqueVisitors, topDrinkN
 
   return (
     <section className="rounded-2xl border border-border bg-white px-5 py-4 shadow-soft sm:px-6 lg:flex lg:h-full lg:flex-col lg:justify-center">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sage">Coffee Passport snapshot</p>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sage">{APP_NAME} snapshot</p>
       <div className="flex items-start gap-8">
         <div>
           <p className="font-heading text-2xl font-semibold text-espresso">{drinksLogged}</p>

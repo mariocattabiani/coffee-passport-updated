@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,7 +10,7 @@ import { BeenList } from "@/components/passport/been-list";
 import { buildBeenCafes } from "@/lib/passport/been";
 
 export const metadata: Metadata = {
-  title: "Been | Coffee Passport",
+  title: `Been | ${APP_NAME}`,
 };
 
 interface BeenLogRow {

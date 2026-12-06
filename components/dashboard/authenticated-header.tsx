@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Coffee, MapPin, Users, IdCard, Plus, Trophy } from "lucide-react";
+import { MapPin, Users, IdCard, Plus, Trophy } from "lucide-react";
+
+import { Wordmark } from "@/components/brand/wordmark";
 
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/components/dashboard/logout-button";
@@ -83,9 +85,8 @@ export function AuthenticatedHeader({ active }: AuthenticatedHeaderProps) {
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="container flex h-16 min-w-0 items-center justify-between">
-          <Link href="/dashboard" className="flex min-w-0 shrink-0 items-center gap-2">
-            <Coffee className="h-5 w-5 shrink-0 text-espresso" />
-            <span className="truncate font-heading text-lg font-semibold text-espresso">Coffee Passport</span>
+          <Link href="/dashboard" className="flex min-w-0 shrink-0 items-center" aria-label="Home">
+            <Wordmark className="text-[26px]" />
           </Link>
 
           <div className="flex shrink-0 items-center gap-1">

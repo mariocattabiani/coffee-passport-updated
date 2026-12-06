@@ -48,9 +48,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          You must be at least {LEGAL.minimumAge} years old to use the Service. If you are under 18 (or the
-          age of majority where you live), you may use the Service only with the involvement and consent of
-          a parent or legal guardian who agrees to these Terms on your behalf and is responsible for your use.
+          You must be at least {LEGAL.minimumAge} years old (and the age of majority where you live, if
+          that is higher) to create an account or use the Service. By using the Service you confirm that you
+          meet this requirement. We may ask you to confirm your age, and we will close any account we believe
+          belongs to someone under {LEGAL.minimumAge}.
         </p>
         <p>
           You may not use the Service if you have previously been removed or banned from it, if you are

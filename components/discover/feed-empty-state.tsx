@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { Coffee } from "lucide-react";
 
 export function FeedEmptyState() {
@@ -10,7 +11,7 @@ export function FeedEmptyState() {
         Nothing public here yet.
       </p>
       <p className="mt-1 max-w-xs text-sm text-charcoal/60">
-        Public logs from across Coffee Passport will show up here as people log their drinks.
+        Public logs from across {APP_NAME} will show up here as people log their drinks.
       </p>
     </div>
   );

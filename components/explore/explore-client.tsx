@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { List as ListIcon, Map as MapIcon } from "lucide-react";
@@ -456,7 +457,7 @@ export function ExploreClient({ initialResults, regionLabel, upNextGoal }: Explo
         <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-white/60 px-6 py-14 text-center">
           <p className="font-heading text-lg font-semibold text-espresso">Be the first to explore here.</p>
           <p className="mt-1 max-w-xs text-sm text-charcoal/60">
-            We don&apos;t have any Coffee Passport cafés in this area yet.
+            We don&apos;t have any {APP_NAME} cafés in this area yet.
           </p>
           <div className="mt-6">
             <FindCoffeeNearMe

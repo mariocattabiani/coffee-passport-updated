@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Loader2, MapPin } from "lucide-react";
@@ -165,7 +166,7 @@ export function ExploreSearch() {
               <div className="min-w-0">
                 <p className="truncate font-medium text-charcoal">{s.mainText}</p>
                 {s.secondaryText && <p className="truncate text-xs text-charcoal/40">{s.secondaryText}</p>}
-                <p className="mt-0.5 text-xs font-medium text-sage">Not explored on Coffee Passport yet</p>
+                <p className="mt-0.5 text-xs font-medium text-sage">Not explored on {APP_NAME} yet</p>
               </div>
             </button>
           ))}
@@ -224,7 +225,7 @@ export function ExploreSearch() {
 
       {showError && (
         <div className="absolute z-30 mt-2 w-full rounded-xl border border-border bg-white p-4 text-center text-sm text-charcoal/50 shadow-card">
-          Search is temporarily unavailable, stored Coffee Passport cafés are still shown below.
+          Search is temporarily unavailable, stored {APP_NAME} cafés are still shown below.
         </div>
       )}
 

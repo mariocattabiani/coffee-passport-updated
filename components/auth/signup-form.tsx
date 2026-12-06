@@ -1,5 +1,6 @@
 "use client";
 
+import { LEGAL } from "@/lib/legal";
 import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
@@ -59,7 +60,7 @@ export function SignupForm() {
             className="mt-1 h-4 w-4 shrink-0 rounded border-border accent-espresso"
           />
           <span>
-            I&apos;m at least 13 and I agree to the{" "}
+            I&apos;m at least {LEGAL.minimumAge} and I agree to the{" "}
             <Link href="/terms" target="_blank" className="font-medium text-espresso underline">
               Terms of Service
             </Link>{" "}

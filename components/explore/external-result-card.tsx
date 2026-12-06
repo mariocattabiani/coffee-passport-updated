@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { CafeThumbnailPlaceholder } from "@/components/explore/cafe-thumbnail-placeholder";
 import type { ExternalCafeResult } from "@/lib/explore/nearby-search-actions";
 
@@ -34,7 +35,7 @@ export function ExternalResultCard({ item, distanceMiles, selected, opening, onO
         {locationLine && <p className="truncate text-xs text-charcoal/50">{locationLine}</p>}
 
         <div className="mt-1.5 flex flex-col gap-0.5 text-xs">
-          <span className="font-medium text-sage">Not yet explored on Coffee Passport</span>
+          <span className="font-medium text-sage">Not yet explored on {APP_NAME}</span>
           <span className="text-charcoal/40">New to you</span>
         </div>
 

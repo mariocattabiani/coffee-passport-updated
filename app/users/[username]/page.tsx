@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -20,7 +21,7 @@ interface UserPageProps {
 
 export async function generateMetadata({ params }: UserPageProps): Promise<Metadata> {
   const { username } = await params;
-  return { title: `@${username} | Coffee Passport` };
+  return { title: `@${username} | ${APP_NAME}` };
 }
 
 /**

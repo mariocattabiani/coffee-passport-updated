@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -6,7 +7,7 @@ import type { Profile } from "@/lib/supabase/types";
 import { EditProfileForm } from "@/components/passport/edit-profile-form";
 
 export const metadata: Metadata = {
-  title: "Edit profile | Coffee Passport",
+  title: `Edit profile | ${APP_NAME}`,
 };
 
 export default async function EditProfilePage() {

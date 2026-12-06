@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 export type AchievementCategory = "milestone" | "drink" | "explore" | "loyalty" | "content";
 export type AchievementDifficulty = "Common" | "Uncommon" | "Rare" | "Legendary";
 export type AchievementIcon = "coffee" | "cup" | "compass" | "store" | "camera" | "message" | "star" | "layers" | "map";
@@ -107,7 +108,7 @@ const drinkProgress = (...names: string[]) => (stats: PassportAchievementStats) 
   names.reduce((total, name) => total + (stats.drinkNameCounts[normalizeDrinkName(name)] ?? 0), 0);
 
 export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
-  { key: "first_sip", name: "First Sip", category: "milestone", difficulty: "Common", icon: "cup", description: "Log your first drink on Coffee Passport.", threshold: 1, getProgress: (s) => s.totalLogs, progressUnitSingular: "drink", progressUnitPlural: "drinks", progressLabel: "drinks logged" },
+  { key: "first_sip", name: "First Sip", category: "milestone", difficulty: "Common", icon: "cup", description: `Log your first drink on ${APP_NAME}.`, threshold: 1, getProgress: (s) => s.totalLogs, progressUnitSingular: "drink", progressUnitPlural: "drinks", progressLabel: "drinks logged" },
   { key: "coffee_25", name: "Coffee 25", category: "milestone", difficulty: "Uncommon", icon: "coffee", description: "Log 25 coffee drinks.", threshold: 25, getProgress: (s) => s.coffeeLogs, progressUnitSingular: "coffee", progressUnitPlural: "coffees", progressLabel: "coffees logged" },
   { key: "coffee_100", name: "Coffee 100", category: "milestone", difficulty: "Legendary", icon: "coffee", description: "Log 100 coffee drinks.", threshold: 100, getProgress: (s) => s.coffeeLogs, progressUnitSingular: "coffee", progressUnitPlural: "coffees", progressLabel: "coffees logged" },
   { key: "shop_explorer_5", name: "First Five", category: "explore", difficulty: "Uncommon", icon: "compass", description: "Explore 5 unique cafés.", threshold: 5, getProgress: (s) => s.uniqueShops, progressUnitSingular: "café", progressUnitPlural: "cafés", progressLabel: "cafés explored" },

@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Heart, MessageCircle, User } from "lucide-react";
+import { AtSign, Heart, ListPlus, MessageCircle, User, UserPlus, Users } from "lucide-react";
+
+import { APP_NAME } from "@/lib/brand";
 
 import { markNotificationRead, markAllNotificationsRead, type NotificationItem } from "@/lib/notifications/actions";
 import { formatRelativeDate } from "@/lib/drink-logs/format";
@@ -25,8 +27,14 @@ function notificationText(item: NotificationItem): string {
         return "liked a comment that's no longer available";
       case "comment_reply":
         return "replied to a comment that's no longer available";
-      default:
+      case "mention":
+        return "mentioned you on a post that's no longer available";
+      case "tag":
+        return "sipped with you on a post that's no longer available";
+      case "comment":
         return "commented on a post that's no longer available";
+      default:
+        break; // friend accepts and lists don't point at a post
     }
   }
 
@@ -37,9 +45,52 @@ function notificationText(item: NotificationItem): string {
       return "liked your comment";
     case "comment_reply":
       return item.drinkName ? `replied to your comment on ${item.drinkName}` : "replied to your comment";
-    default:
+    case "friend_accept":
+      return "accepted your friend request";
+    case "mention":
+      return item.commentBody
+        ? "mentioned you in a comment"
+        : `mentioned you in their sip${item.drinkName ? ` · ${item.drinkName}` : ""}`;
+    case "tag":
+      return `sipped with you${item.drinkName ? ` · ${item.drinkName}` : ""}`;
+    case "list_invite":
+      return `invited you to ${item.listName ? `“${item.listName}”` : "a shared list"} · open ${APP_NAME} on your phone to join`;
+    case "list_join":
+      return `joined ${item.listName ? `“${item.listName}”` : "your shared list"}`;
+    case "comment":
       return `commented on your ${item.drinkName}`;
+    default:
+      return "sent you something new";
   }
+}
+
+function NotificationIcon({ type }: { type: NotificationItem["type"] }) {
+  const className = "h-4 w-4";
+  switch (type) {
+    case "like":
+    case "comment_like":
+      return <Heart className={className} aria-hidden="true" />;
+    case "friend_accept":
+      return <UserPlus className={className} aria-hidden="true" />;
+    case "mention":
+      return <AtSign className={className} aria-hidden="true" />;
+    case "tag":
+      return <Users className={className} aria-hidden="true" />;
+    case "list_invite":
+    case "list_join":
+      return <ListPlus className={className} aria-hidden="true" />;
+    default:
+      return <MessageCircle className={className} aria-hidden="true" />;
+  }
+}
+
+/** Where a row opens: the post, or (friend accepts) their profile. */
+function notificationHref(item: NotificationItem): string | null {
+  if (item.type === "friend_accept") {
+    return item.actorUsername ? `/users/${encodeURIComponent(item.actorUsername)}` : null;
+  }
+  if (item.type === "list_invite" || item.type === "list_join") return null; // lists are app-only for now
+  return item.targetAvailable && item.drinkLogId ? `/logs/${item.drinkLogId}` : null;
 }
 
 interface ActivityListProps {
@@ -93,7 +144,7 @@ export function ActivityList({ initialItems }: ActivityListProps) {
     return (
       <div className="rounded-2xl border border-dashed border-border bg-white/60 p-8 text-center">
         <p className="text-sm text-charcoal/60">
-          Nothing here yet. Activity on your public coffees — likes and comments — will show up here.
+          Nothing here yet. Likes, comments, tags and friend news will show up here.
         </p>
       </div>
     );
@@ -106,7 +157,7 @@ export function ActivityList({ initialItems }: ActivityListProps) {
           {items.map((item) => {
             const actorName = item.actorFirstName || item.actorUsername || "Someone";
             const isUnread = item.readAt === null;
-            const canNavigate = item.targetAvailable && item.drinkLogId;
+            const href = notificationHref(item);
 
             const content = (
               <div className={`flex min-w-0 items-start gap-3 px-4 py-3.5 ${isUnread ? "bg-sage/5" : ""}`}>
@@ -124,7 +175,7 @@ export function ActivityList({ initialItems }: ActivityListProps) {
                     <span className="font-medium">{actorName}</span> {notificationText(item)}
                   </p>
                   {item.targetAvailable &&
-                    (item.type === "comment" || item.type === "comment_reply") &&
+                    (item.type === "comment" || item.type === "comment_reply" || item.type === "mention") &&
                     item.commentBody && (
                       <p className="mt-0.5 truncate text-sm text-charcoal/60">&quot;{item.commentBody}&quot;</p>
                     )}
@@ -132,11 +183,7 @@ export function ActivityList({ initialItems }: ActivityListProps) {
                 </div>
 
                 <div className="mt-0.5 shrink-0 text-charcoal/30">
-                  {item.type === "like" || item.type === "comment_like" ? (
-                    <Heart className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  )}
+                  <NotificationIcon type={item.type} />
                 </div>
 
                 {isUnread && (
@@ -145,10 +192,10 @@ export function ActivityList({ initialItems }: ActivityListProps) {
               </div>
             );
 
-            return canNavigate ? (
+            return href ? (
               <Link
                 key={item.notificationId}
-                href={`/logs/${item.drinkLogId}`}
+                href={href}
                 onClick={() => handleRowClick(item)}
                 className="block transition-colors hover:bg-crema/60"
               >

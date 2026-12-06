@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { useCallback, useState } from "react";
 import Cropper, { type Area, type MediaSize, type Point } from "react-easy-crop";
 import { X, ZoomIn } from "lucide-react";
@@ -88,7 +89,7 @@ export function DrinkPhotoPositionPicker({ imageSrc, onCancel, onSave }: DrinkPh
         </div>
 
         <p className="mt-1 text-xs text-charcoal/50">
-          Choose what should stay centered when your photo appears in Coffee Passport.
+          Choose what should stay centered when your photo appears in {APP_NAME}.
         </p>
 
         <div className="relative mt-3 h-56 w-full overflow-hidden rounded-lg bg-charcoal/5 sm:h-64">

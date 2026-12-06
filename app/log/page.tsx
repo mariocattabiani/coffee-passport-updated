@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -6,7 +7,7 @@ import { LogForm } from "@/components/logs/log-form";
 import type { Shop } from "@/lib/supabase/types";
 
 export const metadata: Metadata = {
-  title: "Log a coffee | Coffee Passport",
+  title: `Log a coffee | ${APP_NAME}`,
 };
 
 interface LogPageProps {

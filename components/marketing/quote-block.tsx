@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { Quote } from "lucide-react";
 
 export function QuoteBlock() {
@@ -9,7 +10,7 @@ export function QuoteBlock() {
         there is the part worth remembering.
       </p>
       <p className="mt-5 text-sm font-medium uppercase tracking-[0.15em] text-charcoal/40">
-        The idea behind Coffee Passport
+        The idea behind {APP_NAME}
       </p>
     </div>
   );

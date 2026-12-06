@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown, AlertCircle, MapPin as MapPinIcon, Thermometer, Calendar, Globe, Lock } from "lucide-react";
@@ -362,7 +363,7 @@ export function LogForm({ userId, initialShop = null }: LogFormProps) {
                   </div>
                   <p className="mt-1.5 text-xs text-charcoal/40">
                     {data.visibility === "public"
-                      ? "Anyone on Coffee Passport can see this"
+                      ? `Anyone on ${APP_NAME} can see this`
                       : "Only you can see this"}
                   </p>
                 </div>
@@ -391,7 +392,7 @@ export function LogForm({ userId, initialShop = null }: LogFormProps) {
               </p>
               <p className="text-xs text-charcoal/50">
                 {data.visibility === "public"
-                  ? "Anyone on Coffee Passport can see this"
+                  ? `Anyone on ${APP_NAME} can see this`
                   : "Only you can see this"}
               </p>
             </div>

@@ -1,386 +1,443 @@
-import Link from "next/link";
 import Image from "next/image";
-import {
-  Star,
-  MapPin,
-  Users,
-  Compass,
-  NotebookPen,
-  Sparkles,
-  Bookmark,
-  Trophy,
-  Leaf,
-  Bell,
-  UserRound,
-  Camera,
-  Heart,
-  MessageCircle,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, AtSign, Check, Heart, MapPin, Sparkles, Trophy, Users } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { SiteHeader } from "@/components/marketing/site-header";
-import { SiteFooter } from "@/components/marketing/site-footer";
-import { PassportStamp } from "@/components/marketing/passport-stamp";
-import { StampBadge } from "@/components/marketing/stamp-badge";
+import { Wordmark } from "@/components/brand/wordmark";
+import { CafeScreen, CityScreen, DiscoverScreen, NotifyCard, SharedListScreen, SipStyleBubbles } from "@/components/home/screens";
+import { Phone } from "@/components/home/phone";
 import { Reveal } from "@/components/marketing/reveal";
-import { FloatingCard } from "@/components/marketing/floating-card";
-import { ActivityMarquee } from "@/components/marketing/activity-marquee";
-import { PhoneMockup } from "@/components/marketing/phone-mockup";
-import { PassportScreen, LogScreen, CafePageScreen } from "@/components/marketing/mockup-screens";
-import { FeatureBento } from "@/components/marketing/feature-bento";
-import { QuoteBlock } from "@/components/marketing/quote-block";
-import { FeaturedDrinks } from "@/components/marketing/featured-drinks";
+import { SiteFooter } from "@/components/marketing/site-footer";
+import { SiteHeader } from "@/components/marketing/site-header";
+import { StampBadge } from "@/components/marketing/stamp-badge";
+import { APP_NAME } from "@/lib/brand";
+import { cn } from "@/lib/utils";
 
-const SECONDARY_FEATURES = [
-  { icon: Bookmark, label: "Save for later", description: "Bookmark a drink or café to try" },
-  { icon: Camera, label: "Community photos", description: "See what a café actually looks like" },
-  { icon: Trophy, label: "Leaderboard", description: "See who's exploring the most" },
-  { icon: Leaf, label: "Coffee and tea", description: "Tea gets its own stamps too" },
-  { icon: UserRound, label: "Public profiles", description: "Share your Passport with friends" },
-  { icon: Bell, label: "Notifications", description: "Know when a friend logs or comments" },
+/*
+ * Homepage, refreshed Dec 6 to match the Sipp’d app: Fraunces headlines,
+ * crema + espresso, soft white cards, the caramel drop, and phones that
+ * show the app as it looks today (Discover, café "Picked for you", city
+ * passports, shared lists).
+ */
+
+function PrimaryCta({ children, href = "/signup", className }: { children: React.ReactNode; href?: string; className?: string }) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-espresso px-7 text-[15px] font-semibold text-crema shadow-app transition hover:bg-[#4A2F21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-crema",
+        className
+      )}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function SecondaryCta({ children, href = "/login", className }: { children: React.ReactNode; href?: string; className?: string }) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-[15px] font-semibold text-espresso shadow-app transition hover:bg-foam focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-crema",
+        className
+      )}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={cn("text-[12px] font-extrabold uppercase tracking-[0.2em] text-caramel", className)}>{children}</p>
+  );
+}
+
+function Feature({
+  eyebrow,
+  title,
+  body,
+  points,
+  phone,
+  flip = false,
+  tint = false,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  body: string;
+  points: string[];
+  phone: React.ReactNode;
+  flip?: boolean;
+  tint?: boolean;
+}) {
+  return (
+    <section className={cn("py-20 sm:py-28", tint && "bg-foam/60")}>
+      <div className="container grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal className={cn("max-w-lg", flip && "lg:order-2 lg:justify-self-start")}>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h2 className="mt-3 font-brand text-[2.25rem] font-bold leading-[1.08] tracking-[-0.01em] text-espresso sm:text-5xl">
+            {title}
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-charcoal/70">{body}</p>
+          <ul className="mt-7 space-y-3">
+            {points.map((point) => (
+              <li key={point} className="flex items-start gap-3 text-[15px] text-charcoal/80">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E5EDE4] text-sage">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delayMs={120} className={cn("flex justify-center", flip && "lg:order-1")}>
+          {phone}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const FRESH = [
+  { src: "/images/hero-iced-coffee.jpg", drink: "Iced Oat Cortado", cafe: "Fern & Bloom", rating: "4.8", who: "Alex" },
+  { src: "/images/drink-pumpkin-pancake-cold-brew.jpg", drink: "Pumpkin Cold Brew", cafe: "Little Owl", rating: "4.6", who: "Mario" },
+  { src: "/images/drink-green-tea.jpg", drink: "Jasmine Green Tea", cafe: "Juniper Tea Bar", rating: "4.7", who: "Allie" },
+  { src: "/images/log-latte-art.jpg", drink: "Honey Lavender Latte", cafe: "Common Ground", rating: "5.0", who: "Sam" },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-crema">
       <SiteHeader />
 
       <main className="flex-1">
         {/* ---------------- HERO ---------------- */}
-        <section className="container grid gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-2 lg:items-center lg:gap-8">
-          <Reveal>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-sage">
-              A social app for coffee and tea people
-            </p>
-            <h1 className="font-heading text-[2.5rem] font-semibold leading-[1.1] text-espresso sm:text-6xl">
-              Your coffee life,
-              <br />
-              all in one place.
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal/70">
-              Discover cafés worth visiting, find out what to actually order,
-              log every cup, and see what your friends love. Coffee Passport
-              turns your coffee habit into a record worth keeping.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/signup">Create your Passport</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/login">Log in</Link>
-              </Button>
-            </div>
-          </Reveal>
-
-          {/* Product-led hero visual: a real screen composition, not a
-              stock coffee photo. The phone shows the Passport itself
-              (the emotional core of the product), with a floating
-              card demonstrating drink logging alongside it. */}
-          <Reveal delayMs={150} className="relative mx-auto w-full max-w-sm">
-            <div
-              className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full border-[14px] border-espresso/[0.05]"
-              aria-hidden="true"
-            />
-            <PhoneMockup className="relative">
-              <PassportScreen />
-            </PhoneMockup>
-
-            <PassportStamp
-              className="absolute -right-4 -top-6 h-24 w-24 sm:h-28 sm:w-28"
-              backing
-            />
-
-            <FloatingCard className="-bottom-6 -left-6 w-48 sm:-left-10">
-              <div className="flex items-center gap-1 text-gold">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className={i < 4 ? "h-3 w-3 fill-gold" : "h-3 w-3 fill-transparent text-charcoal/20"} />
-                ))}
-              </div>
-              <p className="mt-1.5 text-sm font-medium text-charcoal">Iced Oat Cortado</p>
-              <p className="flex items-center gap-1 text-xs text-charcoal/50">
-                <MapPin className="h-3 w-3" /> Fern &amp; Bloom
-              </p>
-            </FloatingCard>
-          </Reveal>
-        </section>
-
-        {/* ---------------- ACTIVITY STRIP ---------------- */}
-        <Reveal>
-          <section className="border-y border-border/60 bg-white/60 py-6">
-            <p className="container mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-charcoal/40">
-              What Discover looks like
-            </p>
-            <ActivityMarquee />
-          </section>
-        </Reveal>
-
-        {/* ---------------- HOW IT WORKS ---------------- */}
-        <section className="container py-24">
-          <Reveal className="mx-auto max-w-lg text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sage">
-              How it works
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-semibold text-espresso sm:text-4xl">
-              Everything you need, before and after you order.
-            </h2>
-          </Reveal>
-
-          <Reveal delayMs={100} className="mt-12">
-            <FeatureBento />
-          </Reveal>
-        </section>
-
-        {/* ---------------- CAFÉ PAGE SHOWCASE ---------------- */}
-        {/* V2.1: rebalanced from an even lg:grid-cols-2 with a wide
-            gap-16 to an asymmetric split with a tighter gap-10, and
-            the phone itself is enlarged at lg: (see PhoneMockup's
-            className override below). Together these close most of
-            the dead space between the text column and the mockup
-            without changing what either side actually says. */}
-        <section className="border-t border-border/60 bg-white/50 py-24">
-          <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
-            <Reveal className="lg:max-w-md">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-espresso/10">
-                <Compass className="h-5 w-5 text-espresso" />
-              </div>
-              <h2 className="font-heading text-3xl font-semibold leading-tight text-espresso sm:text-4xl">
-                Know what to order before you get in line.
-              </h2>
-              <p className="mt-4 max-w-md text-charcoal/70">
-                Every café on Coffee Passport gets its own page. Not just
-                hours and directions, but the drinks people actually
-                recommend, rated by the community that logged them there.
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-charcoal/70">
-                <li className="flex items-start gap-2">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
-                  &quot;What should I order?&quot;, ranked by real ratings
-                </li>
-                <li className="flex items-start gap-2">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
-                  See which friends have already been there
-                </li>
-                <li className="flex items-start gap-2">
-                  <NotebookPen className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
-                  Your own visit history, right on the café page
-                </li>
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-2">
-                <span className="rounded-full bg-espresso/5 px-3 py-1.5 text-xs font-medium text-espresso">
-                  Café ratings
-                </span>
-                <span className="rounded-full bg-espresso/5 px-3 py-1.5 text-xs font-medium text-espresso">
-                  Top drinks
-                </span>
-                <span className="rounded-full bg-espresso/5 px-3 py-1.5 text-xs font-medium text-espresso">
-                  Friends who&apos;ve visited
-                </span>
-                <span className="rounded-full bg-espresso/5 px-3 py-1.5 text-xs font-medium text-espresso">
-                  Your visit history
-                </span>
-              </div>
-            </Reveal>
-
-            <Reveal delayMs={100} className="mx-auto w-full max-w-xs">
-              <PhoneMockup className="lg:w-[330px]">
-                <CafePageScreen />
-              </PhoneMockup>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------------- QUOTE ---------------- */}
-        <section className="container py-24">
-          <Reveal>
-            <QuoteBlock />
-          </Reveal>
-        </section>
-
-        {/* ---------------- LOG YOUR COFFEE LIFE ---------------- */}
-        <section className="border-t border-border/60 bg-white/50 py-24">
-          <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <section className="relative">
+          {/* soft warm glow behind the phones */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[-10%] top-[-10%] h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(200,159,122,0.28),rgba(250,248,244,0)_65%)]"
+          />
+          <div className="container relative grid items-center gap-16 pb-20 pt-12 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-28">
             <Reveal>
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-espresso/10">
-                <NotebookPen className="h-5 w-5 text-espresso" />
-              </div>
-              <h2 className="font-heading text-3xl font-semibold leading-tight text-espresso sm:text-4xl">
-                Every cup becomes part of your story.
-              </h2>
-              <p className="mt-4 max-w-md text-charcoal/70">
-                Rate the drink, rate the café, add a photo if you want it.
-                Coffee or tea, hot or iced, done in seconds. Over time, those
-                small moments become a real record of your taste: the drinks,
-                the shops, the mornings that mattered.
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-espresso shadow-app">
+                <span className="h-2 w-2 rounded-full bg-caramel" />
+                Coffee &amp; tea, better with friends
+              </span>
+              <h1 className="mt-6 font-brand text-[3.4rem] font-extrabold leading-[0.98] tracking-[-0.025em] text-espresso sm:text-7xl lg:text-[5.5rem]">
+                Log the sip.
+              </h1>
+              <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-charcoal/70 sm:text-xl">
+                Find cafés worth the trip, know exactly what to order, and keep every cup you love. {APP_NAME} is
+                your coffee life, shared with the people you sip with.
               </p>
-              <Button asChild variant="outline" size="lg" className="mt-6">
-                <Link href="/signup">See how logging works</Link>
-              </Button>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <PrimaryCta>
+                  Get started, it’s free <ArrowRight className="h-4 w-4" />
+                </PrimaryCta>
+                <SecondaryCta>Log in</SecondaryCta>
+              </div>
+              <div className="mt-9 flex items-center gap-3 text-sm text-charcoal/60">
+                <span className="flex">
+                  {["/images/alex-avatar.jpg", "M", "A", "S"].map((p, i) => (
+                    <span
+                      key={p}
+                      className={cn(
+                        "relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-espresso ring-2 ring-crema",
+                        i > 0 && "-ml-2.5",
+                        ["bg-foam", "bg-[#E9D6C3]", "bg-[#D9E3D6]", "bg-[#EADBCB]"][i]
+                      )}
+                    >
+                      {p.startsWith("/") ? <Image src={p} alt="" fill sizes="32px" className="object-cover" /> : p}
+                    </span>
+                  ))}
+                </span>
+                Coffee and tea lovers logging their sips
+              </div>
             </Reveal>
 
-            <Reveal delayMs={100} className="relative mx-auto w-full max-w-md">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl shadow-card">
-                <Image
-                  src="/images/log-latte-art.jpg"
-                  alt="A latte with heart-shaped latte art on a café counter"
-                  fill
-                  sizes="(min-width: 1024px) 480px, 90vw"
-                  className="object-cover"
-                />
+            <Reveal delayMs={150} className="relative mx-auto h-[640px] w-full max-w-[520px]">
+              <Phone className="absolute left-0 top-10 hidden origin-bottom-left -rotate-[7deg] scale-[0.86] opacity-95 sm:block" activeTab="cafes">
+                <CafeScreen />
+              </Phone>
+              <Phone className="absolute left-1/2 top-0 -translate-x-1/2 sm:left-auto sm:right-2 sm:translate-x-0" activeTab="discover">
+                <DiscoverScreen />
+              </Phone>
+              <NotifyCard
+                className="absolute bottom-2 left-1/2 z-10 w-[260px] -translate-x-1/2 animate-float sm:bottom-14 sm:left-0 sm:translate-x-0"
+                title={
+                  <>
+                    <span className="font-bold">Mario</span> sipped with you
+                  </>
+                }
+                body="Iced Honey Oat Latte · just now"
+              />
+              <div className="absolute left-[18%] top-0 z-10 hidden items-center gap-2 rounded-2xl bg-white/95 px-3.5 py-2.5 shadow-lift animate-float-slow sm:flex">
+                <span className="text-lg leading-none text-[#D4A017]">★</span>
+                <span className="text-sm font-bold text-charcoal">4.8</span>
+                <span className="text-xs text-charcoal/50">from 128 sips</span>
               </div>
-              <PhoneMockup className="absolute -bottom-14 -left-10 hidden w-[190px] scale-[0.72] origin-bottom-left sm:block">
-                <LogScreen />
-              </PhoneMockup>
             </Reveal>
           </div>
         </section>
 
-        {/* ---------------- FEATURED DRINKS ---------------- */}
-        <section className="border-t border-border/60 bg-white/50 py-24">
+        {/* ---------------- WHAT'S INSIDE ---------------- */}
+        <section className="border-y border-[#EDE5DD] bg-white/70">
+          <div className="container flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-6 text-[14px] font-semibold text-espresso/80">
+            {[
+              [MapPin, "Café pages with what to order"],
+              [Sparkles, "Picks matched to your taste"],
+              [Users, "Friends, tags and shared lists"],
+              [Trophy, "Stamps, city passports and leaderboards"],
+            ].map(([Icon, label]) => {
+              const I = Icon as typeof MapPin;
+              return (
+                <span key={label as string} className="flex items-center gap-2">
+                  <I className="h-4 w-4 text-caramel" /> {label as string}
+                </span>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ---------------- FEATURES ---------------- */}
+        <Feature
+          eyebrow="Know what to order"
+          title={
+            <>
+              Walk in knowing
+              <br />
+              your order.
+            </>
+          }
+          body="Every café gets a page with the drinks people actually rate, plus picks matched to your own Sip Style. No more staring at the menu board."
+          points={[
+            "“Picked for you” at every café, with a plain reason why",
+            "Good-to-know details: Wi-Fi, outlets, oat milk, laptop-friendly",
+            "See which friends have been, and what they ordered",
+          ]}
+          phone={
+            <Phone activeTab="cafes">
+              <CafeScreen />
+            </Phone>
+          }
+        />
+
+        <Feature
+          tint
+          flip
+          eyebrow="City passports"
+          title={
+            <>
+              Every city,
+              <br />
+              best cafés first.
+            </>
+          }
+          body="Search any city to see its cafés ranked by real ratings from people who were there. Then fill in your passport, one café at a time."
+          points={[
+            "Fair rankings: one lucky 5★ can’t top the list",
+            "Filter by what matters to you",
+            "Track it: “You’ve been to 9 of 41 cafés”",
+          ]}
+          phone={
+            <Phone activeTab="cafes">
+              <CityScreen />
+            </Phone>
+          }
+        />
+
+        {/* ---------------- BENTO ---------------- */}
+        <section className="py-20 sm:py-28">
           <div className="container">
-            <Reveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sage">
-                  A taste of Discover
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <Eyebrow>Made for how you drink</Eyebrow>
+              <h2 className="mt-3 font-brand text-[2.25rem] font-bold leading-[1.08] tracking-[-0.01em] text-espresso sm:text-5xl">
+                Small things that make every sip count.
+              </h2>
+            </Reveal>
+
+            <div className="mt-14 grid gap-5 lg:grid-cols-3">
+              <Reveal className="rounded-[28px] bg-white p-7 shadow-app lg:col-span-2">
+                <p className="font-brand text-2xl font-bold text-espresso">Your Sip Style</p>
+                <p className="mt-2 max-w-md text-charcoal/65">
+                  Tap what you usually order, in everyday words. {APP_NAME} learns from every drink you log and keeps your
+                  picks spot on.
                 </p>
-                <h2 className="mt-2 font-heading text-3xl font-semibold text-espresso sm:text-4xl">
-                  The kind of thing people are logging.
+                <SipStyleBubbles className="mt-6" />
+              </Reveal>
+
+              <Reveal delayMs={80} className="flex flex-col rounded-[28px] bg-espresso p-7 text-crema shadow-app">
+                <p className="font-brand text-2xl font-bold text-white">Stamps to collect</p>
+                <p className="mt-2 text-crema/70">New cafés, new cities, streaks and firsts. Your passport fills up as you go.</p>
+                <div className="mt-auto flex items-center justify-center gap-1 pt-6">
+                  <StampBadge label="FIRST SIP" rotate={-8} color="#E6CFB6" className="h-24 w-24" />
+                  <StampBadge label="5 CITIES" rotate={6} color="#C89F7A" className="-ml-3 h-24 w-24" />
+                  <StampBadge label="MATCHA" rotate={-3} color="#A9C2AB" className="-ml-3 h-24 w-24" />
+                </div>
+              </Reveal>
+
+              <Reveal delayMs={40} className="rounded-[28px] bg-white p-7 shadow-app">
+                <p className="font-brand text-2xl font-bold text-espresso">Sipped with</p>
+                <p className="mt-2 text-charcoal/65">Tag the friends you were with, and @mention people in captions and comments.</p>
+                <div className="mt-6 space-y-3">
+                  <NotifyCard
+                    className="shadow-app"
+                    title={
+                      <>
+                        <span className="font-bold">Mario</span> sipped with you
+                      </>
+                    }
+                    body="Iced Honey Oat Latte · Fern & Bloom"
+                  />
+                  <NotifyCard
+                    className="shadow-app"
+                    icon={
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foam text-espresso">
+                        <AtSign className="h-4 w-4" />
+                      </span>
+                    }
+                    title={
+                      <>
+                        <span className="font-bold">Allie</span> mentioned you
+                      </>
+                    }
+                    body="“@you we have to go back”"
+                  />
+                </div>
+              </Reveal>
+
+              <Reveal delayMs={80} className="rounded-[28px] bg-white p-7 shadow-app">
+                <p className="font-brand text-2xl font-bold text-espresso">Coffee and tea</p>
+                <p className="mt-2 text-charcoal/65">Lattes, cold brew, matcha, chai, jasmine green. Every drink counts the same.</p>
+                <div className="relative mt-6 h-40 overflow-hidden rounded-2xl">
+                  <Image src="/images/drink-green-tea.jpg" alt="A cup of green tea" fill sizes="400px" className="object-cover" />
+                </div>
+              </Reveal>
+
+              <Reveal delayMs={120} className="rounded-[28px] bg-white p-7 shadow-app">
+                <p className="font-brand text-2xl font-bold text-espresso">Friendly leaderboards</p>
+                <p className="mt-2 text-charcoal/65">See who’s exploring the most this month, with friends or everyone.</p>
+                <div className="mt-6 space-y-2">
+                  {[
+                    ["1", "Allie", "42 sips", "bg-[#D4A017]"],
+                    ["2", "You", "37 sips", "bg-[#A7A7A7]"],
+                    ["3", "Mario", "31 sips", "bg-[#B7794A]"],
+                  ].map(([rank, name, sips, color]) => (
+                    <div
+                      key={rank}
+                      className={cn(
+                        "flex items-center gap-3 rounded-2xl px-3 py-2",
+                        name === "You" ? "bg-foam ring-1 ring-latte/60" : "bg-crema"
+                      )}
+                    >
+                      <span className={cn("flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold text-white", color)}>
+                        {rank}
+                      </span>
+                      <span className="flex-1 text-sm font-bold text-charcoal">{name}</span>
+                      <span className="text-sm text-charcoal/55">{sips}</span>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <Feature
+          tint
+          eyebrow="Shared lists"
+          title={
+            <>
+              Plan the next
+              <br />
+              coffee run together.
+            </>
+          }
+          body="Make a list for a trip, date spots or the office crawl, invite friends, and build it together. Everyone can add cafés, and you’ll see who added what."
+          points={[
+            "Invite friends; invites land in their notifications",
+            "Add any café from its page in one tap",
+            "See who’s been, ratings and the latest activity",
+          ]}
+          phone={
+            <Phone activeTab="passport">
+              <SharedListScreen />
+            </Phone>
+          }
+        />
+
+        {/* ---------------- FRESH ON DISCOVER ---------------- */}
+        <section className="py-20 sm:py-28">
+          <div className="container">
+            <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <Eyebrow>Fresh on Discover</Eyebrow>
+                <h2 className="mt-3 font-brand text-[2.25rem] font-bold leading-[1.08] tracking-[-0.01em] text-espresso sm:text-5xl">
+                  What people are sipping.
                 </h2>
               </div>
             </Reveal>
-
-            <Reveal delayMs={100} className="mt-10">
-              <FeaturedDrinks />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------------- SOCIAL ---------------- */}
-        <section className="container py-24">
-          <Reveal className="mx-auto max-w-lg text-center">
-            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-espresso/10">
-              <Users className="h-5 w-5 text-espresso" />
-            </div>
-            <h2 className="font-heading text-3xl font-semibold text-espresso sm:text-4xl">
-              Coffee is better with friends.
-            </h2>
-            <p className="mt-4 text-charcoal/70">
-              Add friends, see mutual connections, and follow what they&apos;re
-              drinking in a Discover feed built for coffee people. Like a
-              log, leave a comment, or reply to one.
-            </p>
-          </Reveal>
-
-          <Reveal delayMs={100} className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-border/60 bg-white p-5 shadow-soft">
-              <div className="flex -space-x-2">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-8 w-8 rounded-full border-2 border-white bg-latte/50" />
-                ))}
-              </div>
-              <p className="mt-3 text-sm font-medium text-charcoal">Mutual friends</p>
-              <p className="mt-1 text-xs text-charcoal/50">See who you both know</p>
-            </div>
-            <div className="rounded-xl border border-border/60 bg-white p-5 shadow-soft">
-              <div className="flex items-center gap-1.5 text-sage">
-                <Heart className="h-4 w-4 fill-sage/20" />
-                <MessageCircle className="h-4 w-4" />
-              </div>
-              <p className="mt-3 text-sm font-medium text-charcoal">Likes and comments</p>
-              <p className="mt-1 text-xs text-charcoal/50">React to a friend&apos;s log, or reply</p>
-            </div>
-            <div className="rounded-xl border border-border/60 bg-white p-5 shadow-soft">
-              <div className="flex items-center gap-1.5 text-sage">
-                <Bell className="h-4 w-4" />
-              </div>
-              <p className="mt-3 text-sm font-medium text-charcoal">Notifications</p>
-              <p className="mt-1 text-xs text-charcoal/50">Know when someone interacts with you</p>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* ---------------- PASSPORT / STAMPS ---------------- */}
-        <section className="relative overflow-hidden py-28">
-          <Image
-            src="/images/passport-cafe-interior.jpg"
-            alt="A bright café interior with woven pendant lights and green window frames"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-espresso/75" />
-          <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-espresso/60" />
-
-          <div className="container relative">
-            <Reveal className="mx-auto max-w-xl text-center">
-              <h2 className="font-heading text-3xl font-semibold text-crema sm:text-4xl">
-                Every café becomes part of your Passport.
-              </h2>
-              <p className="mx-auto mt-4 max-w-sm text-crema/80">
-                Cafés visited, cities explored, a world map that fills in as
-                you go, and stamps for the milestones along the way.
-              </p>
-            </Reveal>
-
-            <Reveal delayMs={150} className="mx-auto mt-14 flex max-w-lg flex-wrap items-center justify-center gap-6">
-              <StampBadge label="LATTE BE HONEST" rotate={-8} color="#FAF8F4" className="animate-float" />
-              <StampBadge label="GREEN MACHINE" rotate={5} color="#FAF8F4" className="animate-float-slow h-20 w-20" />
-              <StampBadge label="COLD BLOODED" rotate={-4} color="#FAF8F4" className="animate-float" />
-              <StampBadge label="LEAF ME ALONE" rotate={7} color="#FAF8F4" className="animate-float-slow h-20 w-20" />
-            </Reveal>
-
-            <Reveal delayMs={200} className="mx-auto mt-14 flex max-w-xs justify-center">
-              <div className="flex items-center gap-6 rounded-xl bg-white/95 px-6 py-4 shadow-card backdrop-blur-sm">
-                {[
-                  ["142", "Drinks"],
-                  ["37", "Cafés"],
-                  ["19", "Cities"],
-                ].map(([n, l]) => (
-                  <div key={l} className="text-center">
-                    <p className="font-heading text-xl font-semibold text-espresso">{n}</p>
-                    <p className="text-[10px] uppercase tracking-wide text-charcoal/40">{l}</p>
+            <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+              {FRESH.map((post, i) => (
+                <Reveal key={post.src} delayMs={i * 70}>
+                  <div className="group relative aspect-[3/4] overflow-hidden rounded-[24px] shadow-app">
+                    <Image
+                      src={post.src}
+                      alt={post.drink}
+                      fill
+                      sizes="(min-width: 1024px) 280px, 45vw"
+                      className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B1A12]/75 via-transparent to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-charcoal shadow-app">
+                      <span className="text-[#D4A017]">★</span> {post.rating}
+                    </span>
+                    <div className="absolute inset-x-3 bottom-3 text-white">
+                      <p className="font-brand text-lg font-bold leading-tight sm:text-xl">{post.drink}</p>
+                      <p className="mt-1 flex items-center gap-1 text-xs text-white/80">
+                        <MapPin className="h-3 w-3" /> {post.cafe} · {post.who}
+                      </p>
+                    </div>
+                    <Heart className="absolute right-3 top-3 h-5 w-5 fill-white/90 text-white/90 drop-shadow" />
                   </div>
-                ))}
-              </div>
-            </Reveal>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </section>
-
-        {/* ---------------- SECONDARY FEATURES ---------------- */}
-        <section className="container py-24">
-          <Reveal className="mx-auto max-w-lg text-center">
-            <h2 className="font-heading text-3xl font-semibold text-espresso sm:text-4xl">
-              There&apos;s more to Coffee Passport.
-            </h2>
-          </Reveal>
-
-          <Reveal delayMs={100} className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
-            {SECONDARY_FEATURES.map(({ icon: Icon, label, description }) => (
-              <div key={label} className="flex flex-col items-start gap-2 rounded-xl border border-border/60 bg-white p-4">
-                <Icon className="h-4 w-4 text-sage" aria-hidden="true" />
-                <p className="text-sm font-medium text-charcoal">{label}</p>
-                <p className="text-xs text-charcoal/50">{description}</p>
-              </div>
-            ))}
-          </Reveal>
         </section>
 
         {/* ---------------- FINAL CTA ---------------- */}
-        <section className="border-t border-border/60 bg-espresso">
-          <div className="container flex flex-col items-center gap-6 py-24 text-center">
-            <Reveal className="flex flex-col items-center gap-6">
-              <div className="relative">
-                <div className="absolute inset-0 animate-glow-pulse rounded-full bg-latte/30 blur-2xl" />
-                <PassportStamp className="relative" backing />
-              </div>
-              <h2 className="font-heading text-3xl font-semibold text-crema sm:text-4xl">
-                Your cafés. Your drinks. Your memories. Your Passport.
-              </h2>
-              <p className="max-w-md text-crema/70">
-                Your coffee journey starts with a single cup. Let&apos;s log it.
+        <section className="pb-24">
+          <div className="container">
+            <Reveal className="relative overflow-hidden rounded-[36px] bg-espresso px-8 py-16 text-center shadow-lift sm:px-16 sm:py-20">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(200,159,122,0.35),rgba(91,58,41,0)_70%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(184,116,63,0.35),rgba(91,58,41,0)_70%)]"
+              />
+              <Wordmark tone="light" className="relative text-5xl sm:text-6xl" />
+              <p className="relative mx-auto mt-5 max-w-md font-brand text-2xl font-semibold text-crema/90 sm:text-3xl">
+                Your next favorite cup is waiting.
               </p>
-              <Button asChild size="lg" variant="secondary" className="mt-2">
-                <Link href="/signup">Create your Passport</Link>
-              </Button>
+              <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/signup"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-crema px-7 text-[15px] font-semibold text-espresso transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crema focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
+                >
+                  Create your account <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-crema/30 px-7 text-[15px] font-semibold text-crema transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crema"
+                >
+                  Log in
+                </Link>
+              </div>
+              <p className="relative mt-6 text-sm text-crema/55">iPhone app coming soon. Use {APP_NAME} on the web today.</p>
             </Reveal>
           </div>
         </section>

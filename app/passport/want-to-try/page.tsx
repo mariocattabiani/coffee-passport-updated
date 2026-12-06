@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,7 +10,7 @@ import { AuthenticatedHeader } from "@/components/dashboard/authenticated-header
 import { SavedList } from "@/components/profile/saved-list";
 
 export const metadata: Metadata = {
-  title: "Want to Try | Coffee Passport",
+  title: `Want to Try | ${APP_NAME}`,
 };
 
 /**

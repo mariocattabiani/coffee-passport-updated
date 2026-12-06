@@ -1,5 +1,6 @@
+import { APP_NAME, BRAND } from '@/lib/brand';
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, Inter } from "next/font/google";
 
 import "./globals.css";
 
@@ -8,6 +9,14 @@ const fontHeading = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-heading",
   weight: ["500", "600", "700"],
+});
+
+// Brand serif — Fraunces, the same face as the Sipp’d wordmark in the app.
+// Used for the wordmark and the big homepage headlines.
+const fontBrand = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-brand",
+  weight: ["600", "700", "800"],
 });
 
 // Body font — Inter, per the Design System doc.
@@ -25,18 +34,18 @@ const fontBody = Inter({
 // image (~1.91:1), so a landscape crop of that exact same photo (same
 // file, no new/stock photography) is committed at
 // public/images/og-iced-oat-cortado.jpg specifically for link previews.
-const SITE_URL = "https://coffeepassport.netlify.app";
+const SITE_URL = BRAND.siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Coffee Passport: Discover cafés, know what to order, log every cup",
+  title: `${APP_NAME}: Discover cafés, know what to order, log every cup`,
   description:
-    "Coffee Passport is a social app for coffee and tea people. Discover cafés, see what to order, log every drink, and build a Passport of the places that shaped your taste.",
+    `${APP_NAME} is a social app for coffee and tea people. Discover cafés, see what to order, log every drink, and build a Passport of the places that shaped your taste.`,
   openGraph: {
-    title: "Coffee Passport",
+    title: `${APP_NAME}`,
     description:
-      "Discover cafés, know what to order, and log every cup. Build your Coffee Passport and see what your friends love.",
-    siteName: "Coffee Passport",
+      `Discover cafés, know what to order, and log every cup. Build your ${APP_NAME} and see what your friends love.`,
+    siteName: `${APP_NAME}`,
     type: "website",
     url: SITE_URL,
     images: [
@@ -50,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coffee Passport",
+    title: `${APP_NAME}`,
     description:
-      "Discover cafés, know what to order, and log every cup. Build your Coffee Passport and see what your friends love.",
+      `Discover cafés, know what to order, and log every cup. Build your ${APP_NAME} and see what your friends love.`,
     images: ["/images/og-iced-oat-cortado.jpg"],
   },
 };
@@ -63,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fontHeading.variable} ${fontBody.variable}`}>
+    <html lang="en" className={`${fontHeading.variable} ${fontBody.variable} ${fontBrand.variable}`}>
       <body>{children}</body>
     </html>
   );

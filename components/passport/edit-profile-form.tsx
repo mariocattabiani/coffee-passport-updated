@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Camera, User, Check, Loader2, AlertCircle } from "lucide-react";
@@ -166,7 +167,7 @@ export function EditProfileForm({ userId, initial }: EditProfileFormProps) {
   return (
     <div className="mx-auto max-w-lg px-4 py-10 sm:py-14">
       <h1 className="font-heading text-2xl font-semibold text-espresso">Edit profile</h1>
-      <p className="mt-1.5 text-sm text-charcoal/60">Keep your Coffee Passport up to date.</p>
+      <p className="mt-1.5 text-sm text-charcoal/60">Keep your {APP_NAME} up to date.</p>
 
       <div className="mt-6 flex items-center gap-4">
         <button

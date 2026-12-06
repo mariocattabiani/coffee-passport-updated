@@ -183,10 +183,11 @@ const sections: LegalSection[] = [
     title: "Children",
     body: (
       <p>
-        The Service is not directed to children under {LEGAL.minimumAge}, and we do not knowingly collect personal
-        information from anyone under {LEGAL.minimumAge}. If you believe a child under {LEGAL.minimumAge} has given us
-        information, email {EMAIL} and we will delete the account and its information. Users aged {LEGAL.minimumAge} to
-        17 must have a parent or guardian&apos;s permission to use the Service.
+        The Service is only for people {LEGAL.minimumAge} and older. We do not knowingly collect personal
+        information from anyone under {LEGAL.minimumAge}. When you sign up in the app we ask for your birthday
+        only to check your age; we save that you confirmed you are {LEGAL.minimumAge} or older, not your birthday.
+        If you believe someone under {LEGAL.minimumAge} has an account, email {EMAIL} and we will delete the
+        account and its information.
       </p>
     ),
   },

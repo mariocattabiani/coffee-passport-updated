@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Trophy } from "lucide-react";
@@ -8,7 +9,7 @@ import { AuthenticatedHeader } from "@/components/dashboard/authenticated-header
 import { LeaderboardTabs } from "@/components/leaderboard/leaderboard-tabs";
 
 export const metadata: Metadata = {
-  title: "Leaderboard | Coffee Passport",
+  title: `Leaderboard | ${APP_NAME}`,
 };
 
 /**

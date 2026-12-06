@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Coffee, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
+
+import { Wordmark } from "@/components/brand/wordmark";
 
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/components/dashboard/logout-button";
@@ -13,16 +15,11 @@ export async function SiteHeader() {
   } = await supabase.auth.getUser();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-crema/90 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full border-b border-[#EDE5DD] bg-crema/85 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <Coffee className="h-5 w-5 shrink-0 text-espresso" strokeWidth={2} />
-          {/* Full wordmark on tablet/desktop, icon only on mobile,
-              this alone frees up most of the room needed to fit
-              Dashboard/Passport/logout without overflowing at 375px. */}
-          <span className="hidden font-heading text-lg font-semibold text-espresso sm:inline">
-            Coffee Passport
-          </span>
+        <Link href="/" className="flex items-center" aria-label="Home">
+          {/* The Sipp’d wordmark, same as the app (compact enough for 375px). */}
+          <Wordmark className="text-[26px] sm:text-[28px]" />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">
           {user ? (
@@ -51,10 +48,10 @@ export async function SiteHeader() {
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm">
+              <Button asChild variant="ghost" size="sm" className="rounded-full">
                 <Link href="/login">Log in</Link>
               </Button>
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="rounded-full px-5">
                 <Link href="/signup">Get started</Link>
               </Button>
             </>

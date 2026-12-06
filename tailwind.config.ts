@@ -57,10 +57,14 @@ const config: Config = {
           foreground: "#6B6157",
         },
         gold: "#C99A3B",
+        // Sipp’d additions (match the app): caramel drop, foam chips.
+        caramel: "#B8743F",
+        foam: "#F3ECE4",
       },
       fontFamily: {
         heading: ["var(--font-heading)", "sans-serif"],
         body: ["var(--font-body)", "sans-serif"],
+        brand: ["var(--font-brand)", "Georgia", "serif"],
       },
       borderRadius: {
         sm: "8px",
@@ -71,6 +75,10 @@ const config: Config = {
       boxShadow: {
         soft: "0 2px 10px rgba(43, 43, 43, 0.06)",
         card: "0 4px 20px rgba(91, 58, 41, 0.08)",
+        // Same soft card shadow as the app's cards.
+        app: "0 6px 14px rgba(91, 58, 41, 0.08)",
+        // Floating phones and cards on the homepage.
+        lift: "0 30px 70px -20px rgba(63, 40, 28, 0.35)",
       },
       keyframes: {
         "fade-up": {

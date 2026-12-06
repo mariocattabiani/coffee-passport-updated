@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import Image from "next/image";
 import { Star, MapPin, Plus, Flame } from "lucide-react";
 
@@ -123,7 +124,7 @@ export function LogScreen() {
   return (
     <div className="flex h-full flex-col justify-end bg-crema">
       <div className="flex-1 px-5 pt-5 opacity-40">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sage">Coffee Passport café</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sage">{APP_NAME} café</p>
         <p className="mt-1 font-heading text-base font-semibold text-espresso">Fern &amp; Bloom</p>
         <div className="mt-1.5">
           <Stars rating={4.5} />
@@ -192,7 +193,7 @@ export function LogScreen() {
 export function CafePageScreen() {
   return (
     <div className="flex h-full flex-col overflow-y-auto bg-crema px-5 pt-4 pb-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sage">Coffee Passport café</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sage">{APP_NAME} café</p>
       <p className="mt-1 font-heading text-lg font-semibold text-espresso">Fern &amp; Bloom</p>
       <div className="mt-1.5 flex items-center gap-1.5">
         <Stars rating={4.5} />

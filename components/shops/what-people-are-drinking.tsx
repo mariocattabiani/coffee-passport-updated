@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import Link from "next/link";
 import { Camera, User } from "lucide-react";
 
@@ -62,7 +63,7 @@ export function WhatPeopleAreDrinking({ items, shopId }: WhatPeopleAreDrinkingPr
     <section>
       <div className="mb-4">
         <h2 className="font-heading text-xl font-semibold text-espresso">From the community</h2>
-        <p className="text-sm text-charcoal/60">Recent public logs from the Coffee Passport community</p>
+        <p className="text-sm text-charcoal/60">Recent public logs from the {APP_NAME} community</p>
       </div>
 
       <div className="flex gap-4 overflow-x-auto pb-2">

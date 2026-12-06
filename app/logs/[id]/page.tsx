@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,7 +13,7 @@ import { CommentSection } from "@/components/social/comment-section";
 import { formatRelativeDate } from "@/lib/drink-logs/format";
 
 export const metadata: Metadata = {
-  title: "Coffee Passport",
+  title: `${APP_NAME}`,
 };
 
 interface LogDetailPageProps {

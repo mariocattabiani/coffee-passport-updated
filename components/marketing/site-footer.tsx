@@ -1,14 +1,16 @@
+import { APP_NAME } from '@/lib/brand';
 import Link from "next/link";
-import { Coffee } from "lucide-react";
+
+import { Wordmark } from "@/components/brand/wordmark";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-border/60 bg-crema">
       <div className="container flex flex-col items-center gap-4 py-10 text-center sm:flex-row sm:justify-between sm:text-left">
-        <div className="flex items-center gap-2">
-          <Coffee className="h-4 w-4 text-espresso/70" />
+        <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+          <Wordmark className="text-2xl" />
           <span className="text-sm text-charcoal/60">
-            &copy; {new Date().getFullYear()} Coffee Passport. Built for coffee people.
+            &copy; {new Date().getFullYear()} {APP_NAME}. Log the sip.
           </span>
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-charcoal/60">

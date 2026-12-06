@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -7,7 +8,7 @@ import { PersonRow } from "@/components/friends/person-row";
 import { PeopleSearch } from "@/components/friends/people-search";
 
 export const metadata: Metadata = {
-  title: "Friends | Coffee Passport",
+  title: `Friends | ${APP_NAME}`,
 };
 
 interface RequestRow {
@@ -47,7 +48,7 @@ export default async function FriendsPage() {
       <main className="container max-w-2xl space-y-10 py-6 sm:py-10">
         <div>
           <h1 className="font-heading text-2xl font-semibold text-espresso sm:text-3xl">Friends</h1>
-          <p className="text-sm text-charcoal/60">Connect with people on Coffee Passport</p>
+          <p className="text-sm text-charcoal/60">Connect with people on {APP_NAME}</p>
         </div>
 
         {/* Requests, shown only when present, so they stay visually the

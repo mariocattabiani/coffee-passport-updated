@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { MapPinOff, Users, SearchX, LocateOff } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -38,7 +39,7 @@ const CONTENT: Record<ExploreEmptyVariant, { icon: LucideIcon; title: string; bo
   "external-search-unavailable": {
     icon: SearchX,
     title: "Search is temporarily unavailable.",
-    body: "Stored Coffee Passport cafés are still shown below.",
+    body: `Stored ${APP_NAME} cafés are still shown below.`,
   },
 };
 

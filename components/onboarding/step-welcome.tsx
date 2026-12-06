@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { Coffee } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ export function StepWelcome({ onNext }: { onNext: () => void }) {
         </span>
       </div>
       <h1 className="mt-3 font-heading text-3xl font-semibold text-espresso sm:text-4xl">
-        Welcome to Coffee Passport
+        Welcome to {APP_NAME}
       </h1>
       <p className="mx-auto mt-4 max-w-sm text-charcoal/70">
         Track every coffee you&apos;ve tried. Discover incredible cafés. Build

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Coffee } from "lucide-react";
+
+import { Wordmark } from "@/components/brand/wordmark";
 
 import { createClient } from "@/lib/supabase/client";
 import { completeOnboarding } from "@/app/onboarding/actions";
@@ -84,9 +85,8 @@ export function OnboardingWizard({ userId }: { userId: string }) {
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-crema px-4 py-10">
-      <Link href="/" className="mb-8 flex items-center gap-2">
-        <Coffee className="h-5 w-5 text-espresso" />
-        <span className="font-heading text-lg font-semibold text-espresso">Coffee Passport</span>
+      <Link href="/" className="mb-8 flex items-center" aria-label="Home">
+        <Wordmark className="text-[30px]" />
       </Link>
 
       <div className="w-full max-w-lg">

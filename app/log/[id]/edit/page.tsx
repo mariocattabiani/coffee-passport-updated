@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -6,7 +7,7 @@ import { EditLogForm } from "@/components/logs/edit-log-form";
 import type { DrinkLog, Drink, Shop } from "@/lib/supabase/types";
 
 export const metadata: Metadata = {
-  title: "Edit log | Coffee Passport",
+  title: `Edit log | ${APP_NAME}`,
 };
 
 export default async function EditLogPage({ params }: { params: Promise<{ id: string }> }) {

@@ -38,6 +38,9 @@ export async function signUp(
         full_name: name,
         terms_version: LEGAL.termsVersion,
         terms_accepted_at: new Date().toISOString(),
+        // Checkbox says "I'm at least 18" (no birthday is stored).
+        age_confirmed_min: LEGAL.minimumAge,
+        age_confirmed_at: new Date().toISOString(),
       },
     },
   });

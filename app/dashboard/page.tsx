@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -18,7 +19,7 @@ import { signDrinkPhotoCardPaths } from "@/lib/storage/sign-photos";
 import type { LogCardData } from "@/components/logs/log-card";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Coffee Passport",
+  title: `Dashboard | ${APP_NAME}`,
 };
 
 interface RecentLogRow {

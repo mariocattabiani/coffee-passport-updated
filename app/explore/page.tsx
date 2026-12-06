@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -15,7 +16,7 @@ import { ExploreClient } from "@/components/explore/explore-client";
 import type { BeverageCategory } from "@/lib/supabase/types";
 
 export const metadata: Metadata = {
-  title: "Explore | Coffee Passport",
+  title: `Explore | ${APP_NAME}`,
 };
 
 interface OwnLogStatRow {

@@ -4,9 +4,22 @@ import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/lib/supabase/server";
 
+/** Every kind the app can send (Dec 6: friend accepts, @mentions,
+ *  "sipped with" tags and shared-list invites/joins added). */
+export type NotificationType =
+  | "like"
+  | "comment"
+  | "comment_reply"
+  | "comment_like"
+  | "friend_accept"
+  | "mention"
+  | "tag"
+  | "list_invite"
+  | "list_join";
+
 export interface NotificationItem {
   notificationId: string;
-  type: "like" | "comment" | "comment_reply" | "comment_like";
+  type: NotificationType;
   actorUserId: string;
   actorFirstName: string | null;
   actorUsername: string | null;
@@ -22,11 +35,13 @@ export interface NotificationItem {
   commentBody: string | null;
   createdAt: string;
   readAt: string | null;
+  /** Shared-list invites/joins: the list's name (lists live in the app). */
+  listName: string | null;
 }
 
 interface NotificationRow {
   notification_id: string;
-  type: "like" | "comment" | "comment_reply" | "comment_like";
+  type: NotificationType;
   actor_user_id: string;
   actor_first_name: string | null;
   actor_username: string | null;
@@ -52,6 +67,25 @@ export async function getMyNotifications(): Promise<NotificationItem[]> {
   }
 
   const rows = (data ?? []) as NotificationRow[];
+
+  // The feed doesn't carry the shared list's name; look those up in one go.
+  const listIds = rows
+    .filter((r) => r.type === "list_invite" || r.type === "list_join")
+    .map((r) => r.notification_id);
+  const listNames = new Map<string, string>();
+  if (listIds.length > 0) {
+    const { data: lists, error: listError } = await supabase.rpc("get_my_list_notification_targets", {
+      notification_ids: listIds,
+    });
+    if (listError) {
+      console.error("get_my_list_notification_targets failed:", listError.message);
+    } else {
+      for (const row of (lists ?? []) as { notification_id: string; list_name: string }[]) {
+        listNames.set(row.notification_id, row.list_name);
+      }
+    }
+  }
+
   return rows.map((r) => ({
     notificationId: r.notification_id,
     type: r.type,
@@ -65,6 +99,7 @@ export async function getMyNotifications(): Promise<NotificationItem[]> {
     commentBody: r.comment_body,
     createdAt: r.created_at,
     readAt: r.read_at,
+    listName: listNames.get(r.notification_id) ?? null,
   }));
 }
 

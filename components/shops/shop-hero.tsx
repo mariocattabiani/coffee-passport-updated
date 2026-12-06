@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import Link from "next/link";
 import { Compass, MapPin, Navigation, Plus, Store } from "lucide-react";
 
@@ -42,7 +43,7 @@ export function ShopHero({ shop, avgRating, ratingCount }: ShopHeroProps) {
 
   return (
     <div className="border-b border-border/60 pb-6 sm:pb-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sage">Coffee Passport destination</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sage">{APP_NAME} destination</p>
       <div className="mt-1.5 h-0.5 w-8 rounded-full bg-gold" aria-hidden="true" />
 
       <h1 className="mt-3 font-heading text-3xl font-semibold leading-[1.1] text-espresso sm:text-4xl">
@@ -104,7 +105,7 @@ export function ShopHero({ shop, avgRating, ratingCount }: ShopHeroProps) {
         </a>
         <ShareButton
           title={shop.name}
-          text={`${shop.name} on Coffee Passport`}
+          text={`${shop.name} on ${APP_NAME}`}
           url={`/shops/${shop.id}`}
           className={SECONDARY_ACTION_CLASSES}
         />

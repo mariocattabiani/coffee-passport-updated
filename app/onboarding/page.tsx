@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -5,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
 
 export const metadata: Metadata = {
-  title: "Set up your passport — Coffee Passport",
+  title: `Set up your passport — ${APP_NAME}`,
 };
 
 export default async function OnboardingPage() {

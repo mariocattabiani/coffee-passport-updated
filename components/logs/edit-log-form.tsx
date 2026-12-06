@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, MapPin, Thermometer, Calendar, Globe, Lock } from "lucide-react";
@@ -350,7 +351,7 @@ export function EditLogForm({
               </button>
             </div>
             <p className="mt-1.5 text-xs text-charcoal/40">
-              {visibility === "public" ? "Anyone on Coffee Passport can see this" : "Only you can see this"}
+              {visibility === "public" ? `Anyone on ${APP_NAME} can see this` : "Only you can see this"}
             </p>
           </div>
         </div>

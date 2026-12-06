@@ -1,10 +1,10 @@
 "use client";
 
+import { APP_NAME } from '@/lib/brand';
 import { useState } from "react";
 import { AlertCircle, MapPin, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { createCoffeePassportShop } from "@/lib/shops/actions";
 import type { Shop } from "@/lib/supabase/types";
 
@@ -46,8 +46,8 @@ export function AddExternalCafeDialog({
   onCreated,
   onCancel,
 }: AddExternalCafeDialogProps) {
-  const [editingName, setEditingName] = useState(false);
-  const [name, setName] = useState(place.googleName);
+  // Café names come from Google only (people can't rename cafés).
+  const name = place.googleName;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -102,7 +102,7 @@ export function AddExternalCafeDialog({
             id="add-external-cafe-title"
             className="font-heading text-lg font-semibold text-espresso"
           >
-            Add to Coffee Passport
+            Add to {APP_NAME}
           </p>
 
           <button
@@ -139,52 +139,13 @@ export function AddExternalCafeDialog({
         </div>
 
         <p className="mt-3 text-sm text-charcoal/60">
-          This café isn&apos;t in Coffee Passport yet.
+          This café isn&apos;t in {APP_NAME} yet.
         </p>
 
         <form
           onSubmit={handleConfirm}
           className="mt-4 space-y-3"
         >
-          {editingName ? (
-            <div>
-              <Input
-                value={name}
-                onChange={(e) =>
-                  setName(e.target.value)
-                }
-                placeholder="Café name"
-                autoFocus
-                disabled={saving}
-                aria-label="Café name"
-              />
-
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingName(false);
-                  setName(place.googleName);
-                  setError(null);
-                }}
-                disabled={saving}
-                className="mt-1.5 text-xs font-medium text-charcoal/50 hover:text-espresso disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Use Google&apos;s name instead
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() =>
-                setEditingName(true)
-              }
-              disabled={saving}
-              className="text-xs font-medium text-charcoal/50 hover:text-espresso disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Use a different Coffee Passport name
-            </button>
-          )}
-
           {error && (
             <div className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">
               <AlertCircle

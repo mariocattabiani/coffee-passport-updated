@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -80,7 +81,7 @@ export async function generateMetadata({ params }: ShopPageProps): Promise<Metad
   const { id } = await params;
   const supabase = await createClient();
   const { data: shop } = await supabase.from("shops").select("name").eq("id", id).maybeSingle<{ name: string }>();
-  return { title: shop ? `${shop.name} | Coffee Passport` : "Café | Coffee Passport" };
+  return { title: shop ? `${shop.name} | ${APP_NAME}` : `Café | ${APP_NAME}` };
 }
 
 export default async function ShopPage({ params }: ShopPageProps) {

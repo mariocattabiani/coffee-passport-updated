@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/lib/brand';
 import { X, Users } from "lucide-react";
 
 import { DrinkPhotoImg } from "@/components/logs/drink-photo-img";
@@ -83,7 +84,7 @@ export function MapCafePreview({ item, distanceMiles, opening, onView, onDismiss
                 {item.data.ratingAvg !== null ? (
                   <StarDisplay rating={item.data.ratingAvg} size="h-3 w-3" showValue />
                 ) : (
-                  <span className="text-xs font-medium text-sage">New on Coffee Passport</span>
+                  <span className="text-xs font-medium text-sage">New on {APP_NAME}</span>
                 )}
               </div>
               {item.data.topDrinkName && (
@@ -105,7 +106,7 @@ export function MapCafePreview({ item, distanceMiles, opening, onView, onDismiss
               </div>
             </>
           ) : (
-            <p className="mt-1 text-xs font-medium text-sage">Not yet explored on Coffee Passport</p>
+            <p className="mt-1 text-xs font-medium text-sage">Not yet explored on {APP_NAME}</p>
           )}
         </div>
       </div>
