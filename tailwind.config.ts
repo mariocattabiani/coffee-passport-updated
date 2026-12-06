@@ -109,6 +109,7 @@ const config: Config = {
         float: "float 5s ease-in-out infinite",
         "float-slow": "float 7s ease-in-out infinite",
         marquee: "marquee 32s linear infinite",
+        "marquee-long": "marquee 64s linear infinite",
         "glow-pulse": "glow-pulse 6s ease-in-out infinite",
       },
     },

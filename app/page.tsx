@@ -169,7 +169,7 @@ function Chapter({
 
 export default function LandingPage() {
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-crema">
+    <div className="relative flex min-h-dvh w-full max-w-full flex-col overflow-x-clip bg-crema">
       <SiteHeader />
 
       <main className="relative flex-1">
@@ -249,9 +249,11 @@ export default function LandingPage() {
         </section>
 
         {/* ---------------- REAL SIPS STRIP (moving) ---------------- */}
-        <section aria-label="Recent sips" className="relative overflow-hidden py-8 sm:py-10">
-          <div className="flex w-max animate-marquee gap-5 pl-5 hover:[animation-play-state:paused]">
-            {[...STRIP, ...STRIP].map((sip, i) => (
+        {/* Moving strip: 4 copies of the photos so the loop never runs out,
+            even on very wide or zoomed-out windows; clipped to the page width. */}
+        <section aria-label="Recent sips" className="relative w-full max-w-full overflow-hidden py-8 [contain:paint] sm:py-10">
+          <div className="flex w-max animate-marquee-long gap-5 pl-5 hover:[animation-play-state:paused]">
+            {[...STRIP, ...STRIP, ...STRIP, ...STRIP].map((sip, i) => (
               <Snapshot
                 key={`${sip.src}-${i}`}
                 sip={sip}

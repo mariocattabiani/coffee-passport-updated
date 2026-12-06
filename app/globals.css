@@ -8,6 +8,14 @@
   }
   html {
     scroll-behavior: smooth;
+    /* No sideways scrolling anywhere (moving photo strip, floating cards).
+       Set on <html> so it applies to the window and the header stays sticky. */
+    overflow-x: hidden;
+  }
+  @supports (overflow-x: clip) {
+    html {
+      overflow-x: clip;
+    }
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
@@ -29,6 +37,7 @@
   .animate-float,
   .animate-float-slow,
   .animate-marquee,
+  .animate-marquee-long,
   .animate-glow-pulse,
   [data-reveal] {
     animation: none !important;
