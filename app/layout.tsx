@@ -1,6 +1,7 @@
 import { APP_NAME, BRAND } from '@/lib/brand';
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 
@@ -13,10 +14,14 @@ const fontHeading = Plus_Jakarta_Sans({
 
 // Brand serif — Fraunces, the same face as the Sipp’d wordmark in the app.
 // Used for the wordmark and the big homepage headlines.
-const fontBrand = Fraunces({
-  subsets: ["latin"],
+// Self-hosted (app/fonts, SIL Open Font License) instead of next/font/google:
+// Google returns Fraunces file links without a file extension, which makes
+// the Google loader crash on a fresh build (Netlify, Dec 6).
+const fontBrand = localFont({
+  src: "./fonts/fraunces-variable.woff2",
   variable: "--font-brand",
-  weight: ["600", "700", "800"],
+  weight: "100 900",
+  display: "swap",
 });
 
 // Body font — Inter, per the Design System doc.
