@@ -18,6 +18,8 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import { PEOPLE, type HomePerson } from "./people";
+
 /*
  * App screens recreated in HTML for the homepage phones, matching the
  * Sipp’d app as it looks now: serif titles, white soft-shadow cards on
@@ -34,25 +36,22 @@ function Photo({ src, alt, className, position }: { src: string; alt: string; cl
   );
 }
 
-function Avatar({ src, initial, className }: { src?: string; initial?: string; className?: string }) {
+export function Avatar({ person, className }: { person: HomePerson; className?: string }) {
   return (
     <span
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-foam font-bold text-espresso ring-2 ring-latte/70",
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold text-espresso ring-2 ring-latte/70",
+        person.tint,
         className
       )}
     >
-      {src ? <Image src={src} alt="" fill sizes="40px" className="object-cover" /> : initial}
+      {person.src ? <Image src={person.src} alt="" fill sizes="48px" className="object-cover" /> : person.name.charAt(0)}
     </span>
   );
 }
 
 function Faces({ size = "h-6 w-6", ring = "ring-white" }: { size?: string; ring?: string }) {
-  const people = [
-    { src: "/images/alex-avatar.jpg" },
-    { initial: "M", color: "bg-[#E9D6C3]" },
-    { initial: "A", color: "bg-[#D9E3D6]" },
-  ];
+  const people: HomePerson[] = [PEOPLE.alex, PEOPLE.mario, PEOPLE.steph];
   return (
     <span className="flex">
       {people.map((p, i) => (
@@ -62,11 +61,11 @@ function Faces({ size = "h-6 w-6", ring = "ring-white" }: { size?: string; ring?
             "relative flex items-center justify-center overflow-hidden rounded-full text-[10px] font-bold text-espresso ring-2",
             size,
             ring,
-            p.color ?? "bg-foam",
+            p.tint,
             i > 0 && "-ml-2"
           )}
         >
-          {p.src ? <Image src={p.src} alt="" fill sizes="28px" className="object-cover" /> : p.initial}
+          {p.src ? <Image src={p.src} alt="" fill sizes="28px" className="object-cover" /> : p.name.charAt(0)}
         </span>
       ))}
     </span>
@@ -93,7 +92,7 @@ export function DiscoverScreen() {
       </div>
 
       <div className="mt-3.5 flex items-center gap-2.5">
-        <Avatar src="/images/alex-avatar.jpg" className="h-8 w-8" />
+        <Avatar person={PEOPLE.alex} className="h-8 w-8" />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="text-[13px] font-bold text-charcoal">Alex</p>
           <p className="text-[11px] text-charcoal/50">@alex · 2h</p>
@@ -101,7 +100,7 @@ export function DiscoverScreen() {
       </div>
 
       <div className="relative mt-2.5">
-        <Photo src="/images/hero-iced-coffee.jpg" alt="An iced latte" className="h-[190px] rounded-[20px]" position="50% 40%" />
+        <Photo src="/images/sips/four-drinks.jpg" alt="Four friends holding iced coffees and a matcha" className="h-[190px] rounded-[20px]" position="50% 55%" />
         <span className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-espresso shadow-app">
           <MapPin className="h-3 w-3" /> Fern &amp; Bloom
         </span>
@@ -112,9 +111,15 @@ export function DiscoverScreen() {
 
       <div className="mt-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className={cn(SERIF, "text-[19px] font-bold leading-tight text-espresso")}>Iced Honey Oat Latte</p>
-          <p className="mt-0.5 text-[11.5px] text-charcoal/55">
-            with <span className="font-bold text-charcoal">Mario</span> · Austin, TX
+          <p className={cn(SERIF, "text-[19px] font-bold leading-tight text-espresso")}>Iced Matcha Latte</p>
+          <p className="mt-0.5 flex items-center gap-1 text-[11.5px] text-charcoal/55">
+            with
+            <span className="flex">
+              {[PEOPLE.mario, PEOPLE.steph].map((p, i) => (
+                <Avatar key={p.name} person={p} className={cn("h-4 w-4 ring-1 ring-white", i > 0 && "-ml-1")} />
+              ))}
+            </span>
+            <span className="font-bold text-charcoal">Mario, Steph</span> +1
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2.5 pt-1 text-espresso">
@@ -124,8 +129,58 @@ export function DiscoverScreen() {
         </div>
       </div>
       <p className="mt-1.5 text-[12px] leading-snug text-charcoal/75">
-        Perfect Saturday sip. <span className="font-bold text-espresso">@mario</span> you were right about the honey.
+        Saturday coffee run, round two. <span className="font-bold text-espresso">@steph</span> the matcha won.
       </p>
+    </div>
+  );
+}
+
+// --- Someone's profile (hero, back phone) ---------------------------------------
+
+export function ProfileScreen() {
+  const sips = [
+    { src: "/images/sips/dolomites-tea.jpg", alt: "Tea with a view of the Dolomites", position: "50% 40%" },
+    { src: "/images/sips/pittsburgh-walk.jpg", alt: "Coffee on a sunny campus walk", position: "40% 50%" },
+    { src: "/images/sips/linden-pair.jpg", alt: "Two iced lattes with cinnamon foam", position: "50% 40%" },
+  ];
+  return (
+    <div className="h-full px-4 pt-3">
+      <div className="rounded-[22px] bg-espresso p-3.5 text-crema shadow-app">
+        <div className="flex items-center gap-3">
+          <Avatar person={PEOPLE.alex} className="h-14 w-14 ring-[3px] ring-latte" />
+          <div className="min-w-0 leading-tight">
+            <p className={cn(SERIF, "text-[22px] font-bold text-white")}>Alex</p>
+            <p className="text-[11px] text-crema/70">@alex · Austin, TX</p>
+          </div>
+        </div>
+        <div className="mt-3 grid grid-cols-3 rounded-2xl bg-white/10 py-2 text-center">
+          {[
+            ["128", "Sips"],
+            ["41", "Cafés"],
+            ["6", "Cities"],
+          ].map(([n, l]) => (
+            <div key={l}>
+              <p className="text-[16px] font-extrabold leading-tight text-white">{n}</p>
+              <p className="text-[10px] text-crema/70">{l}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className={cn(SERIF, "mt-3 text-[17px] font-bold text-espresso")}>Recent sips</p>
+      <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+        {sips.map((sip) => (
+          <Photo key={sip.src} src={sip.src} alt={sip.alt} className="aspect-[3/4] rounded-xl" position={sip.position} />
+        ))}
+      </div>
+      <p className={cn(SERIF, "mt-3 text-[17px] font-bold text-espresso")}>Sips with</p>
+      <div className="mt-1.5 flex gap-2">
+        {[PEOPLE.mario, PEOPLE.steph, PEOPLE.jillian, PEOPLE.mike].map((p) => (
+          <div key={p.name} className="flex flex-col items-center gap-1">
+            <Avatar person={p} className="h-9 w-9" />
+            <span className="text-[10px] font-semibold text-charcoal/60">{p.name}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -144,8 +199,8 @@ export function CafeScreen() {
         <ChevronLeft className="-ml-1 h-6 w-6" />
         <Share className="h-[17px] w-[17px] text-espresso" />
       </div>
-      <Photo src="/images/passport-cafe-interior.jpg" alt="A café interior" className="mt-1.5 h-[88px] rounded-[18px]" />
-      <p className={cn(SERIF, "mt-2.5 text-[23px] font-bold leading-tight text-espresso")}>Fern &amp; Bloom</p>
+      <Photo src="/images/sips/buzz-counter.jpg" alt="A bright café counter with a gold BUZZ sign" className="mt-1.5 h-[88px] rounded-[18px]" position="50% 38%" />
+      <p className={cn(SERIF, "mt-2.5 text-[23px] font-bold leading-tight text-espresso")}>Buzz Coffee Bar</p>
       <p className="mt-0.5 text-[11.5px] text-charcoal/55">
         Austin, TX · <StarText value="4.7" className="text-[11.5px]" /> (128 ratings)
       </p>
@@ -190,8 +245,8 @@ export function CafeScreen() {
 export function CityScreen() {
   const cafes = [
     { name: "Fern & Bloom", rating: "4.9", count: "86", img: "/images/discover-espresso-bar.jpg", tip: "Try the Iced Honey Oat Latte", medal: "bg-[#D4A017]" },
-    { name: "Little Owl Coffee", rating: "4.7", count: "54", img: "/images/drink-pumpkin-pancake-cold-brew.jpg", tip: "Try the Pumpkin Cold Brew", medal: "bg-[#A7A7A7]" },
-    { name: "Juniper Tea Bar", rating: "4.6", count: "31", img: "/images/drink-green-tea.jpg", tip: "Try the Jasmine Green", medal: "bg-[#B7794A]" },
+    { name: "Little Owl Coffee", rating: "4.7", count: "54", img: "/images/passport-cafe-interior.jpg", tip: "Try the Cinnamon Cold Foam Latte", medal: "bg-[#A7A7A7]" },
+    { name: "Juniper Tea Bar", rating: "4.6", count: "31", img: "/images/texture-machine-detail.jpg", tip: "Try the Earl Grey", medal: "bg-[#B7794A]" },
   ];
   return (
     <div className="h-full px-4 pt-3">
@@ -262,9 +317,9 @@ export function CityScreen() {
 
 export function SharedListScreen() {
   const items = [
-    { name: "Fern & Bloom", place: "Austin, TX", by: "Mario", img: "/images/discover-espresso-bar.jpg", rating: "4.9", been: true },
-    { name: "Little Owl Coffee", place: "Austin, TX", by: "Alex", img: "/images/log-latte-art.jpg", rating: "4.7", been: false },
-    { name: "Juniper Tea Bar", place: "Austin, TX", by: "Allie", img: "/images/drink-green-tea.jpg", rating: "4.6", been: false },
+    { name: "Fern & Bloom", place: "Austin, TX", by: "Mario", img: "/images/texture-reading-corner.jpg", rating: "4.9", been: true },
+    { name: "Little Owl Coffee", place: "Austin, TX", by: "Jillian", img: "/images/texture-roastery-shelf.jpg", rating: "4.7", been: false },
+    { name: "Juniper Tea Bar", place: "Austin, TX", by: "Karen", img: "/images/log-latte-art.jpg", rating: "4.6", been: false },
   ];
   return (
     <div className="h-full px-4 pt-3">
@@ -289,7 +344,7 @@ export function SharedListScreen() {
         </p>
         <p>
           <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-latte align-middle" />
-          Allie joined <span className="font-normal text-charcoal/50">· 1d</span>
+          Steph joined <span className="font-normal text-charcoal/50">· 1d</span>
         </p>
       </div>
       <div className="mt-2.5 space-y-2">
@@ -343,15 +398,17 @@ export function NotifyCard({
   body,
   className,
   icon,
+  person,
 }: {
   title: React.ReactNode;
   body: string;
   className?: string;
   icon?: React.ReactNode;
+  person?: HomePerson;
 }) {
   return (
     <div className={cn("flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-4 shadow-lift backdrop-blur", className)}>
-      {icon ?? <Avatar initial="M" className="h-9 w-9 bg-[#E9D6C3] text-sm" />}
+      {icon ?? <Avatar person={person ?? PEOPLE.mario} className="h-9 w-9 text-sm" />}
       <div className="min-w-0 leading-tight">
         <p className="text-[13px] text-charcoal">{title}</p>
         <p className="mt-0.5 text-[11.5px] text-charcoal/50">{body}</p>
