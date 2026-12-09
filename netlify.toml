@@ -4,3 +4,11 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Old address -> new domain. Every page on coffeepassport.netlify.app
+# forwards (permanently) to the same page on www.getsippd.com.
+[[redirects]]
+  from = "https://coffeepassport.netlify.app/*"
+  to = "https://www.getsippd.com/:splat"
+  status = 301
+  force = true

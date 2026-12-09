@@ -5,7 +5,7 @@
 export const BRAND = {
   appName: "Sipp’d",
   supportEmail: "appcoffeepassport@gmail.com",
-  siteUrl: "https://coffeepassport.netlify.app",
+  siteUrl: "https://www.getsippd.com",
 } as const;
 
 export const APP_NAME: string = BRAND.appName;

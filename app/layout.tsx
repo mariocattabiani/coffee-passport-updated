@@ -31,14 +31,10 @@ const fontBody = Inter({
   weight: ["400", "500", "600"],
 });
 
-// The homepage's one real "Iced Oat Cortado" / "Fern & Bloom" photo
-// (components/marketing/featured-drinks.tsx,
-// components/marketing/activity-marquee.tsx) — public/images/hero-iced-coffee.jpg
-// — is itself portrait (1466x2200), shown on the homepage in a portrait
-// aspect-[3/4] card. Open Graph / Twitter previews expect a landscape
-// image (~1.91:1), so a landscape crop of that exact same photo (same
-// file, no new/stock photography) is committed at
-// public/images/og-iced-oat-cortado.jpg specifically for link previews.
+// Link preview image (iMessage, WhatsApp, Slack, social): the Sipp’d
+// wordmark + two iPhones showing the app, 1200x630, made from the same
+// screens as the homepage hero. public/images/og-sippd.jpg
+// When the app is live, regenerate it with "Download on the App Store".
 const SITE_URL = BRAND.siteUrl;
 
 export const metadata: Metadata = {
@@ -47,27 +43,25 @@ export const metadata: Metadata = {
   description:
     `${APP_NAME} is a social app for coffee and tea people. Discover cafés, see what to order, log every drink, and build a Passport of the places that shaped your taste.`,
   openGraph: {
-    title: `${APP_NAME}`,
-    description:
-      `Discover cafés, know what to order, and log every cup. Build your ${APP_NAME} and see what your friends love.`,
+    title: `${APP_NAME}: Your coffee & tea passport`,
+    description: "Find cafés, know what to order, and log every sip with friends.",
     siteName: `${APP_NAME}`,
     type: "website",
     url: SITE_URL,
     images: [
       {
-        url: "/images/og-iced-oat-cortado.jpg",
+        url: "/images/og-sippd.jpg",
         width: 1200,
         height: 630,
-        alt: "An iced oat cortado at Fern & Bloom",
+        alt: `The ${APP_NAME} app on two iPhones: a profile and the Discover feed`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${APP_NAME}`,
-    description:
-      `Discover cafés, know what to order, and log every cup. Build your ${APP_NAME} and see what your friends love.`,
-    images: ["/images/og-iced-oat-cortado.jpg"],
+    title: `${APP_NAME}: Your coffee & tea passport`,
+    description: "Find cafés, know what to order, and log every sip with friends.",
+    images: ["/images/og-sippd.jpg"],
   },
 };
 
