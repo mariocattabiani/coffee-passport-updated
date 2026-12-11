@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          This Privacy Policy explains how {LEGAL.operatorName} (&quot;{LEGAL.appName},&quot; &quot;we,&quot;
+          This Privacy Policy explains how {LEGAL.operatorDescription} (&quot;{LEGAL.appName},&quot; &quot;we,&quot;
           &quot;us&quot;) collects, uses, shares and protects information when you use the {LEGAL.appName} mobile
           app and website (the &quot;Service&quot;). It is part of our{" "}
           <Link href="/terms" className="text-espresso underline">Terms of Service</Link>.
@@ -124,7 +124,7 @@ const sections: LegalSection[] = [
             <><strong>Google Maps Platform:</strong> when you search for cafés or cities, your search text and, if you allowed it, your approximate location are sent to Google to return results. Google&apos;s use is governed by the{" "}<a href="https://policies.google.com/privacy" className="text-espresso underline" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a>.</>,
             <><strong>Other users,</strong> as described in &quot;What other people can see.&quot;</>,
             <><strong>Legal and safety reasons:</strong> if we believe in good faith that disclosure is needed to comply with law, a court order or legal process; to enforce our Terms; or to protect the rights, property or safety of anyone, including in response to reports of harm.</>,
-            <><strong>Business changes:</strong> if we form a company to run the Service, or are involved in a merger, acquisition, financing or sale of assets, information may be transferred as part of that transaction, subject to this Policy.</>,
+            <><strong>Business changes:</strong> if we are involved in a merger, acquisition, financing or sale of assets, information may be transferred as part of that transaction, subject to this Policy.</>,
             <><strong>With your consent</strong> or at your direction.</>,
           ]}
         />

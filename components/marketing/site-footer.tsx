@@ -1,4 +1,4 @@
-import { APP_NAME } from '@/lib/brand';
+import { APP_NAME, BRAND } from '@/lib/brand';
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
           <Wordmark className="text-2xl" />
           <span className="text-sm text-charcoal/60">
-            &copy; {new Date().getFullYear()} {APP_NAME}. Log the sip.
+            {APP_NAME} is a product of {BRAND.companyName}. &copy; {new Date().getFullYear()}
           </span>
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-charcoal/60">

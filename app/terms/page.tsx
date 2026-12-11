@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           These Terms of Service (the &quot;Terms&quot;) are a binding legal agreement between you and{" "}
-          {LEGAL.operatorName} (&quot;{LEGAL.appName},&quot; &quot;we,&quot; &quot;us&quot; or &quot;our&quot;).
+          {LEGAL.operatorDescription} (&quot;{LEGAL.appName},&quot; &quot;we,&quot; &quot;us&quot; or &quot;our&quot;).
           They govern your access to and use of the {LEGAL.appName} mobile app, website at {LEGAL.siteUrl},
           and any related features, content and services (together, the &quot;Service&quot;).
         </p>
@@ -600,8 +600,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           You may not assign or transfer these Terms or your account without our prior written consent. We may assign
-          or transfer these Terms, in whole or in part, without restriction, including to a company we form to
-          operate the Service or in connection with a merger, acquisition or sale of assets. No agency, partnership,
+          or transfer these Terms, in whole or in part, without restriction, including in connection with a merger, acquisition or sale of assets. No agency, partnership,
           joint venture or employment relationship is created by these Terms.
         </p>
         <p>

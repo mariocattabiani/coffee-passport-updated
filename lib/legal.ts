@@ -9,15 +9,16 @@ import { BRAND } from "@/lib/brand";
 
 export const LEGAL = {
   appName: BRAND.appName,
-  // Who runs the service. Replace with the LLC's exact legal name once formed,
-  // e.g. "Coffee Passport LLC, a Pennsylvania limited liability company".
-  operatorName: BRAND.appName,
+  // Who runs the service: the LLC's exact legal name (lib/brand.ts).
+  operatorName: BRAND.companyName,
+  operatorDescription: `${BRAND.companyName}, a Pennsylvania limited liability company`,
   supportEmail: BRAND.supportEmail,
   governingState: "Pennsylvania",
   siteUrl: BRAND.siteUrl,
   minimumAge: 18,
-  termsVersion: "2026-11-26",
-  lastUpdated: "November 26, 2026",
+  // 2026-12-10: Cattabiani Industries LLC named as the operator; new support email.
+  termsVersion: "2026-12-10",
+  lastUpdated: "December 10, 2026",
 } as const;
 
 export const SUPPORT_MAILTO = `mailto:${LEGAL.supportEmail}`;
